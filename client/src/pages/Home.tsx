@@ -2,6 +2,7 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { SmartQuiz } from "@/components/SmartQuiz";
 import { ArrowDown, Battery, TrendingUp, Users, Check, Globe2 } from "lucide-react";
 import { useRef } from "react";
+import heroVideo from "@assets/4935006_Indoors_Person_1280x720_1771006819950.mp4";
 
 export default function Home() {
   const scrollRef = useRef(null);
@@ -30,7 +31,7 @@ export default function Home() {
             playsInline
             className="w-full h-full object-cover opacity-80 grayscale"
           >
-            <source src="https://assets.mixkit.co/videos/preview/mixkit-aerial-view-of-a-cargo-ship-at-sea-31623-large.mp4" type="video/mp4" /> 
+            <source src={heroVideo} type="video/mp4" /> 
           </video>
           {/* Fallback Image if video fails or not provided - Industrial Port */}
           <img 
