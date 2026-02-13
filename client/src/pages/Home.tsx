@@ -30,8 +30,7 @@ export default function Home() {
             playsInline
             className="w-full h-full object-cover opacity-80 grayscale"
           >
-             {/* Using a placeholder static industrial image since actual video file isn't guaranteed in environment */}
-            <source src="" type="video/mp4" /> 
+            <source src="https://assets.mixkit.co/videos/preview/mixkit-aerial-view-of-a-cargo-ship-at-sea-31623-large.mp4" type="video/mp4" /> 
           </video>
           {/* Fallback Image if video fails or not provided - Industrial Port */}
           <img 
