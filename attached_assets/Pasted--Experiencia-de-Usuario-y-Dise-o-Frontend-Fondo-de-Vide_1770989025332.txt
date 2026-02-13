@@ -1,0 +1,54 @@
+ Experiencia de Usuario y Diseño (Frontend)
+Fondo de Video (Parallax):
+Contenido: Tomas de drones sobre el Puerto de Villeta, líneas de ensamblaje automatizadas y el skyline corporativo de Asunción.
+Efecto: El texto "The Industrial Gateway to Mercosur" se desplaza sobre el video, que permanece estático o se mueve a un tercio de la velocidad del scroll.
+Estética: Minimalismo industrial. Uso de blancos, grises cemento y un azul acero profundo para transmitir confianza técnica y modernidad.
+
+2. El Embudo de Calificación "Smart Quiz"
+Este formulario reemplaza al contacto tradicional y está optimizado para empresas de alta complejidad (Corea, Alemania, etc.).
+Paso 1: Perfil de Inversión
+Origen del Capital: (Selector de países).
+Tipo de Proyecto:
+Nueva Planta (Greenfield).
+Relocalización por Costos (Nearshoring).
+Hub Logístico Regional.
+Paso 2: Requerimientos Técnicos (Filtro Farmacéutico/Industrial)
+Sector: [Farmacéutico | Maquinaria | Plásticos | Alimentos | Tecnología].
+Certificaciones críticas: [GMP / ISO 13485 / Certificación de Origen].
+Carga Eléctrica Necesaria: [Baja | Media (500kW-2MW) | Alta (+2MW)].
+Superficie estimada: [m2 necesarios].
+Paso 3: Análisis Fiscal y Tiempos
+Régimen de Interés: [Maquila (1%) | Ley 60/90 | Zonas Francas].
+Inversión Proyectada: [Rango de USD].
+Timeline de Ejecución: [Inmediato | 6-12 meses | Exploratorio].
+Paso 4: Validación de Autoridad
+Cargo del solicitante: (CEO, CFO, Director de Inversiones).
+LinkedIn Corporativo: (Campo obligatorio para evitar spam).
+
+3. Contenido de Valor (Secciones de la Web)
+A. La Ventaja Competitiva de Paraguay
+Grado de Inversión: Estabilidad macroeconómica certificada que protege su capital a largo plazo.
+Energía Limpia e Inagotable: Acceso a la matriz energética más verde del mundo a precios que son una fracción del costo en Brasil o Europa.
+Bono Demográfico: Mano de obra joven y entrenable con la menor carga social de la región.
+B. Tabla Comparativa de Costos (Data Real)
+Concepto
+Región (Promedio)
+Paraguay (Industrial Hub)
+Impuesto Corporativo
+25% - 34%
+10%
+IVA
+18% - 21%
+10%
+Impuesto a Dividendos
+10% - 15%
+8%
+Energía (MWh)
+USD 90+
+USD 35 - 45
+
+
+4. Respuesta Automática de Alta Gama (Lead Magnet)
+Al terminar el formulario, el sistema envía un email personalizado al empresario:
+Asunto: Project Assessment: [Nombre de la Empresa] - Paraguay Industrial Landing
+"Estimado [Nombre],
