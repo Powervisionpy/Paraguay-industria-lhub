@@ -2,7 +2,7 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { SmartQuiz } from "@/components/SmartQuiz";
 import { ArrowDown, Battery, TrendingUp, Users, Check, Globe2 } from "lucide-react";
 import { useRef } from "react";
-import heroVideo from "@assets/4935006_Indoors_Person_1280x720_1771006819950.mp4";
+import heroVideo from "@assets/Diseño_sin_título_(26)_1771080308908.mp4";
 
 export default function Home() {
   const scrollRef = useRef(null);
