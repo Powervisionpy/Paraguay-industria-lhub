@@ -1,7 +1,8 @@
 import { motion, useScroll, useTransform } from "framer-motion";
 import { SmartQuiz } from "@/components/SmartQuiz";
-import { ArrowDown, Battery, TrendingUp, Users, Check, Globe2 } from "lucide-react";
+import { ArrowDown, Battery, TrendingUp, Users, Check, Globe2, Info } from "lucide-react";
 import { useRef } from "react";
+import { Link } from "wouter";
 import heroVideo from "@assets/Diseño_sin_título_(26)_1771080308908.mp4";
 
 export default function Home() {
@@ -17,6 +18,27 @@ export default function Home() {
   return (
     <div className="min-h-screen bg-slate-50 selection:bg-sky-200 selection:text-slate-900">
       
+      {/* Navigation */}
+      <nav className="fixed top-0 w-full z-50 px-6 py-4 flex justify-between items-center">
+        <div className="flex items-center gap-2">
+          <Globe2 className="w-6 h-6 text-sky-500" />
+          <span className="text-white font-display font-bold uppercase tracking-widest text-sm hidden sm:block">
+            Paraguay Industrial Hub
+          </span>
+        </div>
+        <div className="flex items-center gap-6">
+          <Link href="/paraguay-info">
+            <a className="text-white/80 hover:text-white flex items-center gap-2 text-xs uppercase tracking-[0.2em] transition-colors border-b border-transparent hover:border-sky-500 pb-1">
+              <Info className="w-4 h-4" />
+              Información País
+            </a>
+          </Link>
+          <a href="#assessment" className="bg-sky-600 hover:bg-sky-500 text-white px-4 py-2 text-xs uppercase tracking-widest transition-all">
+            Evaluación
+          </a>
+        </div>
+      </nav>
+
       {/* Hero Section */}
       <section ref={scrollRef} className="relative h-screen overflow-hidden flex items-center justify-center">
         {/* Video Background */}
@@ -212,6 +234,15 @@ export default function Home() {
               <div className="text-sm">
                 &copy; {new Date().getFullYear()} Paraguay Industrial Hub. All rights reserved.
               </div>
+            </div>
+            
+            <div>
+              <h4 className="text-white font-display uppercase tracking-widest mb-6">Knowledge</h4>
+              <ul className="space-y-4">
+                <li><Link href="/paraguay-info"><a className="hover:text-sky-400 transition-colors">Información País</a></Link></li>
+                <li><a href="#" className="hover:text-sky-400 transition-colors">Casos de Éxito</a></li>
+                <li><a href="#" className="hover:text-sky-400 transition-colors">Marco Legal</a></li>
+              </ul>
             </div>
             
             <div>
