@@ -3,6 +3,7 @@ import { SmartQuiz } from "@/components/SmartQuiz";
 import { ArrowDown, Battery, TrendingUp, Users, Check, Globe2, Info } from "lucide-react";
 import { useRef } from "react";
 import { Link } from "wouter";
+import logo from "@assets/Paraguay_Industrial_Hub-removebg-preview_1771154643609.png";
 import heroVideo from "@assets/Diseño_sin_título_(26)_1771080308908.mp4";
 
 export default function Home() {
@@ -21,10 +22,7 @@ export default function Home() {
       {/* Navigation */}
       <nav className="fixed top-0 w-full z-50 px-6 py-4 flex justify-between items-center">
         <div className="flex items-center gap-2">
-          <Globe2 className="w-6 h-6 text-sky-500" />
-          <span className="text-white font-display font-bold uppercase tracking-widest text-sm hidden sm:block">
-            Paraguay Industrial Hub
-          </span>
+          <img src={logo} alt="Paraguay Industrial Hub" className="h-12 w-auto object-contain" />
         </div>
         <div className="flex items-center gap-6">
           <Link href="/paraguay-info">

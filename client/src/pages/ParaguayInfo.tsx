@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { Globe2, TrendingUp, Map, Users, Lightbulb, ArrowLeft } from "lucide-react";
+import logo from "@assets/Paraguay_Industrial_Hub-removebg-preview_1771154643609.png";
 import { Link } from "wouter";
 
 export default function ParaguayInfo() {
@@ -58,8 +59,7 @@ export default function ParaguayInfo() {
             </a>
           </Link>
           <div className="flex items-center gap-2">
-            <Globe2 className="w-6 h-6 text-sky-500" />
-            <span className="font-display font-bold text-slate-900 uppercase tracking-tight">Paraguay Hub</span>
+            <img src={logo} alt="Paraguay Industrial Hub" className="h-8 w-auto object-contain" />
           </div>
         </div>
       </header>
