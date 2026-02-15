@@ -22,7 +22,7 @@ export default function Home() {
       {/* Navigation */}
       <nav className="fixed top-0 w-full z-50 px-6 py-4 flex justify-between items-center">
         <div className="flex items-center gap-2">
-          <img src={logo} alt="Paraguay Industrial Hub" className="h-12 w-auto object-contain" />
+          <img src={logo} alt="Paraguay Industrial Hub" className="h-20 w-auto object-contain" />
         </div>
         <div className="flex items-center gap-6">
           <Link href="/paraguay-info">
@@ -53,12 +53,6 @@ export default function Home() {
           >
             <source src={heroVideo} type="video/mp4" /> 
           </video>
-          {/* Fallback Image if video fails or not provided - Industrial Port */}
-          <img 
-            src="https://images.unsplash.com/photo-1554868424-9df5e0c4a457?q=80&w=2576&auto=format&fit=crop"
-            alt="Industrial Port"
-            className="absolute inset-0 w-full h-full object-cover -z-10"
-          />
         </div>
 
         {/* Hero Content */}

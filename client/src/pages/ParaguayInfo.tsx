@@ -59,7 +59,7 @@ export default function ParaguayInfo() {
             </a>
           </Link>
           <div className="flex items-center gap-2">
-            <img src={logo} alt="Paraguay Industrial Hub" className="h-8 w-auto object-contain" />
+            <img src={logo} alt="Paraguay Industrial Hub" className="h-12 w-auto object-contain" />
           </div>
         </div>
       </header>
