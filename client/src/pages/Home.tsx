@@ -69,14 +69,13 @@ export default function Home() {
               Paraguay Industrial Hub
             </h2>
             <h1 className="text-5xl md:text-7xl lg:text-8xl font-display font-bold text-white uppercase leading-tight mb-8">
-              The Industrial Gateway <br/>
+              Paraguay Industrial Hub: <br/>
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-slate-200 to-slate-400">
-                to Mercosur
+                Your Unfair Advantage in Global Production
               </span>
             </h1>
-            <p className="text-lg md:text-xl text-slate-300 max-w-2xl mx-auto font-light leading-relaxed mb-12">
-              We specialize in the strategic relocation and expansion of production plants.
-              Maximize margins with clean energy and tax efficiency.
+            <p className="text-lg md:text-xl text-slate-300 max-w-3xl mx-auto font-light leading-relaxed mb-12">
+              We provide the end-to-end strategy and on-the-ground execution your industry needs to thrive in Paraguay—leveraging Maquila incentives, 100% green energy, and the region’s lowest tax burden.
             </p>
             
             <a href="#assessment" className="inline-block group">
