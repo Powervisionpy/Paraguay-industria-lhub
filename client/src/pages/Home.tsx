@@ -24,6 +24,9 @@ export default function Home() {
           <img src={logo} alt="Paraguay Industrial Hub" className="h-20 w-auto object-contain" />
         </div>
         <div className="flex items-center gap-6">
+          <a href="#about" className="text-white/80 hover:text-white text-xs uppercase tracking-[0.2em] transition-colors border-b border-transparent hover:border-sky-500 pb-1">
+            Sobre Nosotros
+          </a>
           <Link href="/paraguay-info">
             <a className="text-white/80 hover:text-white flex items-center gap-2 text-xs uppercase tracking-[0.2em] transition-colors border-b border-transparent hover:border-sky-500 pb-1">
               <Info className="w-4 h-4" />
@@ -121,6 +124,73 @@ export default function Home() {
                 <p className="text-slate-600 leading-relaxed">{item.desc}</p>
               </motion.div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* About Us Section */}
+      <section id="about" className="py-24 bg-slate-50 border-y border-slate-200">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid lg:grid-cols-2 gap-16">
+            <motion.div
+              initial={{ opacity: 0, x: -20 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+            >
+              <h2 className="text-sky-600 font-display text-lg uppercase tracking-widest mb-4">About Us</h2>
+              <h3 className="text-4xl md:text-5xl font-display font-bold text-slate-900 mb-8 uppercase leading-tight">
+                Your On the Ground Strategic Partner
+              </h3>
+              
+              <div className="space-y-8 text-slate-600">
+                <div>
+                  <h4 className="text-slate-900 font-display uppercase font-bold mb-4 tracking-tight">Who We Are</h4>
+                  <p className="text-lg font-light leading-relaxed">
+                    We are a high performance team of multi-disciplinary professionals driven by a single mission: to make Paraguay the most profitable chapter of your industrial history. Combining youthful energy with deep local expertise, we operate as a strategic engine that bridges the gap between global industrial standards and Paraguayan opportunities. We don’t just deliver reports; we deliver operational realities.
+                  </p>
+                </div>
+
+                <div className="grid sm:grid-cols-1 gap-6">
+                  {[
+                    { title: "Agility & Precision", desc: "In a rapidly shifting global market, we move at the speed of your business, eliminating the friction of traditional bureaucracy." },
+                    { title: "End to End Commitment", desc: "From the first feasibility study to the day your plant starts production, we are your eyes and ears on the ground." },
+                    { title: "Result Oriented", desc: "We measure our success by your ROI. Our job isn't finished until your operation is the most competitive in your global network." }
+                  ].map((approach, i) => (
+                    <div key={i} className="pl-6 border-l-2 border-sky-500">
+                      <h5 className="text-slate-900 font-display uppercase font-bold mb-2 text-sm">{approach.title}</h5>
+                      <p className="text-slate-600 text-sm leading-relaxed">{approach.desc}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, x: 20 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              className="bg-white p-10 shadow-2xl shadow-slate-200 border border-slate-100"
+            >
+              <h4 className="text-slate-900 font-display uppercase font-bold mb-6 tracking-tight">Why Choose Paraguay Industrial Hub?</h4>
+              <div className="space-y-6 text-slate-600 leading-relaxed font-light">
+                <p>
+                  Unlike large, rigid consulting firms, we offer radical transparency and direct execution. You won't be talking to a junior analyst, you’ll be working directly with the strategists who navigate the ministries, secure the sites, and hire your future workforce.
+                </p>
+                <p>
+                  We are your ultimate local gateway. We don't just advise we connect. Paraguay Industrial Hub ensures you are plugged into the right ecosystem, providing direct access to any relevant stakeholder in your industry, from government authorities to key industrial partners, ensuring your operation works from day one.
+                </p>
+                
+                <div className="pt-8 border-t border-slate-100">
+                  <div className="flex items-center gap-4 text-slate-900">
+                    <Globe2 className="w-10 h-10 text-sky-600" />
+                    <div>
+                      <p className="font-display uppercase font-bold text-sm tracking-widest">Global Standards</p>
+                      <p className="text-xs uppercase tracking-widest text-slate-400">Local Realities</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </motion.div>
           </div>
         </div>
       </section>
@@ -224,6 +294,7 @@ export default function Home() {
             <div>
               <h4 className="text-white font-display uppercase tracking-widest mb-6">Knowledge</h4>
               <ul className="space-y-4">
+                <li><a href="#about" className="hover:text-sky-400 transition-colors">Sobre Nosotros</a></li>
                 <li><Link href="/paraguay-info"><a className="hover:text-sky-400 transition-colors">Información País</a></Link></li>
                 <li><a href="#" className="hover:text-sky-400 transition-colors">Casos de Éxito</a></li>
                 <li><a href="#" className="hover:text-sky-400 transition-colors">Marco Legal</a></li>
