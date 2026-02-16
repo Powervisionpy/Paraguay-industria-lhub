@@ -18,7 +18,6 @@ export default function Home() {
 
   return (
     <div className="min-h-screen bg-slate-50 selection:bg-sky-200 selection:text-slate-900">
-      
       {/* Navigation */}
       <nav className="fixed top-0 w-full z-50 px-6 py-4 flex justify-between items-center">
         <div className="flex items-center gap-2">
@@ -36,7 +35,6 @@ export default function Home() {
           </a>
         </div>
       </nav>
-
       {/* Hero Section */}
       <section ref={scrollRef} className="relative h-screen overflow-hidden flex items-center justify-center">
         {/* Video Background */}
@@ -70,7 +68,7 @@ export default function Home() {
             </h2>
             <h1 className="text-5xl md:text-7xl lg:text-8xl font-display font-bold text-white uppercase leading-tight mb-8">
               Paraguay Industrial Hub: <br/>
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-slate-200 to-slate-400">
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-slate-200 to-slate-400 text-[33px]">
                 Your Unfair Advantage in Global Production
               </span>
             </h1>
@@ -87,7 +85,6 @@ export default function Home() {
           </motion.div>
         </motion.div>
       </section>
-
       {/* Value Props Section */}
       <section className="py-24 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -127,7 +124,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
       {/* Comparison Section */}
       <section className="py-24 bg-slate-900 text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -189,7 +185,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
       {/* Smart Quiz Section */}
       <section id="assessment" className="py-24 bg-slate-50 relative overflow-hidden">
         {/* Background Decorative Elements */}
@@ -207,7 +202,6 @@ export default function Home() {
           <SmartQuiz />
         </div>
       </section>
-
       {/* Footer */}
       <footer className="bg-slate-950 text-slate-400 py-16 border-t border-slate-900">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
