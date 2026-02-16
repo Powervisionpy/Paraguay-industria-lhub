@@ -66,7 +66,7 @@ export default function Home() {
             <h2 className="text-sky-400 font-display text-xl md:text-2xl uppercase tracking-[0.2em] mb-4">
               Paraguay Industrial Hub
             </h2>
-            <h1 className="text-5xl md:text-7xl lg:text-8xl font-display font-bold text-white uppercase leading-tight mb-8">
+            <h1 className="md:text-7xl lg:text-8xl font-display font-bold text-white uppercase mb-8 text-[67px]">
               Paraguay Industrial Hub: <br/>
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-slate-200 to-slate-400 text-[33px]">
                 Your Unfair Advantage in Global Production
