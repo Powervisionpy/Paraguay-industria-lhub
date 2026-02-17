@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Globe2, TrendingUp, Map, Users, Lightbulb, ArrowLeft } from "lucide-react";
+import { Globe2, TrendingUp, Map, Users, Lightbulb, ArrowLeft, ShieldCheck, Zap, BarChart3, Rocket } from "lucide-react";
 import logo from "@assets/Paraguay_Industrial_Hub-removebg-preview_1771154643609.png";
 import { Link } from "wouter";
 
@@ -36,14 +36,29 @@ export default function ParaguayInfo() {
       ]
     },
     {
-      title: "Utilidades para el Negocio",
+      title: "Incentivos Industriales",
       icon: Lightbulb,
       content: [
-        "Régimen de Maquila: Impuesto único del 1% sobre el valor agregado en territorio nacional.",
-        "Ley 60/90: Exenciones impositivas totales para la importación de bienes de capital.",
-        "Energía 100% Renovable: Acceso a la matriz energética más limpia del mundo (Itaipú y Yacyretá).",
-        "Costos de Energía: Las tarifas industriales más bajas del Mercosur ($35-45/MWh)."
+        "Régimen de Maquila: Impuesto único del 1% sobre el valor agregado.",
+        "Ley 60/90: Exenciones totales para la importación de bienes de capital.",
+        "Energía 100% Renovable: Acceso a la matriz energética más limpia del mundo.",
+        "Costos de Energía: Tarifas industriales entre $35-45/MWh."
       ]
+    }
+  ];
+
+  const maquilaBenefits = [
+    {
+      region: "Mercosur (Brasil / Argentina / Uruguay)",
+      advantage: "Acceso al mercado regional con 0% de arancel aduanero, aprovechando energía y mano de obra competitiva."
+    },
+    {
+      region: "USA / Europa",
+      advantage: "Eficiencia en Nearshoring: Ideal para diversificar cadenas de suministro con costos logísticos reducidos."
+    },
+    {
+      region: "Región Andina (Bolivia / Chile)",
+      advantage: "Hub de Exportación: Salida estratégica via Hidrovía con la carga tributaria más baja de la región."
     }
   ];
 
@@ -79,27 +94,27 @@ export default function ParaguayInfo() {
             </p>
           </motion.div>
 
-          <div className="grid md:grid-cols-2 gap-8">
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-24">
             {sections.map((section, idx) => (
               <motion.div
                 key={section.title}
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: idx * 0.1 }}
-                className="bg-white p-8 border border-slate-200 hover:border-sky-200 transition-all duration-300 shadow-sm hover:shadow-md"
+                className="bg-white p-6 border border-slate-200 hover:border-sky-200 transition-all duration-300 shadow-sm"
               >
-                <div className="flex items-center gap-4 mb-6">
-                  <div className="w-12 h-12 bg-slate-900 text-white flex items-center justify-center">
-                    <section.icon className="w-6 h-6" />
+                <div className="flex items-center gap-3 mb-4">
+                  <div className="w-10 h-10 bg-slate-900 text-white flex items-center justify-center">
+                    <section.icon className="w-5 h-5" />
                   </div>
-                  <h2 className="text-2xl font-display font-bold text-slate-900 uppercase tracking-tight">
+                  <h2 className="text-lg font-display font-bold text-slate-900 uppercase tracking-tight">
                     {section.title}
                   </h2>
                 </div>
-                <ul className="space-y-4">
+                <ul className="space-y-3">
                   {section.content.map((item, i) => (
-                    <li key={i} className="flex gap-3 text-slate-600 leading-relaxed">
-                      <div className="mt-1.5 w-1.5 h-1.5 bg-sky-500 flex-shrink-0" />
+                    <li key={i} className="flex gap-2 text-sm text-slate-600 leading-relaxed">
+                      <div className="mt-1.5 w-1 h-1 bg-sky-500 flex-shrink-0" />
                       {item}
                     </li>
                   ))}
@@ -107,11 +122,102 @@ export default function ParaguayInfo() {
               </motion.div>
             ))}
           </div>
+
+          {/* Maquila Section */}
+          <motion.section 
+            initial={{ opacity: 0, y: 40 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="bg-slate-900 text-white p-8 md:p-16 relative overflow-hidden"
+          >
+            <div className="relative z-10">
+              <h2 className="text-sky-400 font-display text-lg uppercase tracking-widest mb-4 text-center">Régimen de Maquila</h2>
+              <h3 className="text-3xl md:text-5xl font-display font-bold mb-8 text-center uppercase tracking-tight">
+                Your Low-Cost Gateway to Global Markets
+              </h3>
+              
+              <div className="max-w-4xl mx-auto text-center mb-16">
+                <p className="text-xl text-slate-300 font-light leading-relaxed">
+                  ¿Qué es la Maquila? Es un régimen de incentivo a la inversión donde una empresa en Paraguay produce bienes o servicios para una matriz en el exterior, convirtiendo al país en su centro de producción con costos operativos mínimos.
+                </p>
+              </div>
+
+              <div className="grid md:grid-cols-3 gap-8 mb-16">
+                {maquilaBenefits.map((benefit, i) => (
+                  <div key={i} className="bg-white/5 p-8 border border-white/10 backdrop-blur-sm">
+                    <h4 className="text-sky-400 font-display font-bold uppercase mb-4 text-sm tracking-widest">{benefit.region}</h4>
+                    <p className="text-slate-300 text-sm leading-relaxed">{benefit.advantage}</p>
+                  </div>
+                ))}
+              </div>
+
+              <div className="grid lg:grid-cols-2 gap-12">
+                <div>
+                  <h4 className="text-2xl font-display font-bold mb-8 uppercase flex items-center gap-3">
+                    <ShieldCheck className="w-8 h-8 text-sky-500" />
+                    El "Cheat Code" Industrial
+                  </h4>
+                  <div className="space-y-6">
+                    <div className="flex gap-4">
+                      <div className="w-12 h-12 rounded-full bg-sky-500/10 flex items-center justify-center flex-shrink-0">
+                        <span className="text-sky-500 font-bold">1%</span>
+                      </div>
+                      <div>
+                        <h5 className="font-display font-bold uppercase text-sm mb-1">Impuesto Único del 1%</h5>
+                        <p className="text-slate-400 text-sm">Pague solo un tributo del 1% sobre el valor agregado o factura de exportación.</p>
+                      </div>
+                    </div>
+                    <div className="flex gap-4">
+                      <div className="w-12 h-12 rounded-full bg-sky-500/10 flex items-center justify-center flex-shrink-0">
+                        <Zap className="w-6 h-6 text-sky-500" />
+                      </div>
+                      <div>
+                        <h5 className="font-display font-bold uppercase text-sm mb-1">Suspensión de Impuestos</h5>
+                        <p className="text-slate-400 text-sm">0% de aranceles de importación para maquinaria e insumos bajo compromiso de re-exportación.</p>
+                      </div>
+                    </div>
+                    <div className="flex gap-4">
+                      <div className="w-12 h-12 rounded-full bg-sky-500/10 flex items-center justify-center flex-shrink-0">
+                        <BarChart3 className="w-6 h-6 text-sky-500" />
+                      </div>
+                      <div>
+                        <h5 className="font-display font-bold uppercase text-sm mb-1">Recupero de IVA Local</h5>
+                        <p className="text-slate-400 text-sm">El IVA pagado en compras locales se devuelve mediante Créditos Fiscales.</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="bg-white/5 p-8 border border-white/10">
+                  <h4 className="text-2xl font-display font-bold mb-8 uppercase flex items-center gap-3">
+                    <Rocket className="w-8 h-8 text-sky-500" />
+                    Proceso "End-to-End"
+                  </h4>
+                  <ul className="space-y-6">
+                    {[
+                      { t: "Viabilidad Técnica", d: "Analizamos el salto arancelario y origen Mercosur." },
+                      { t: "Aprobación de Programa", d: "Gestionamos su contrato ante el CNIME." },
+                      { t: "Montaje Operativo", d: "Búsqueda de planta y contratación de personal." },
+                      { t: "Cumplimiento Mensual", d: "Soporte legal y contable continuo." }
+                    ].map((step, i) => (
+                      <li key={i} className="flex gap-4">
+                        <span className="text-sky-500 font-display font-bold">0{i+1}.</span>
+                        <div>
+                          <h5 className="font-display font-bold uppercase text-sm mb-1">{step.t}</h5>
+                          <p className="text-slate-400 text-xs">{step.d}</p>
+                        </div>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </motion.section>
         </div>
       </main>
 
       {/* CTA Footer */}
-      <section className="bg-slate-900 py-20 text-white text-center">
+      <section className="bg-slate-900 py-20 text-white text-center border-t border-white/10">
         <div className="max-w-3xl mx-auto px-4">
           <h2 className="text-3xl font-display font-bold mb-8 uppercase">¿Listo para expandirse?</h2>
           <Link href="/#assessment">
@@ -124,3 +230,4 @@ export default function ParaguayInfo() {
     </div>
   );
 }
+
