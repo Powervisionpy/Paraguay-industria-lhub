@@ -1,7 +1,8 @@
 import { motion } from "framer-motion";
-import { Globe2, TrendingUp, Map, Users, Lightbulb, ArrowLeft, ShieldCheck, Zap, BarChart3, Rocket } from "lucide-react";
+import { Globe2, TrendingUp, Map, Users, Lightbulb, ArrowLeft, ShieldCheck, Zap, BarChart3, Rocket, ArrowRight } from "lucide-react";
 import logo from "@assets/Paraguay_Industrial_Hub-removebg-preview_1771154643609.png";
 import { Link } from "wouter";
+import { Navbar } from "@/components/Navbar";
 
 export default function ParaguayInfo() {
   const sections = [
@@ -47,37 +48,9 @@ export default function ParaguayInfo() {
     }
   ];
 
-  const maquilaBenefits = [
-    {
-      region: "Mercosur (Brasil / Argentina / Uruguay)",
-      advantage: "Acceso al mercado regional con 0% de arancel aduanero, aprovechando energía y mano de obra competitiva."
-    },
-    {
-      region: "USA / Europa",
-      advantage: "Eficiencia en Nearshoring: Ideal para diversificar cadenas de suministro con costos logísticos reducidos."
-    },
-    {
-      region: "Región Andina (Bolivia / Chile)",
-      advantage: "Hub de Exportación: Salida estratégica via Hidrovía con la carga tributaria más baja de la región."
-    }
-  ];
-
   return (
-    <div className="min-h-screen bg-slate-50 selection:bg-sky-200 selection:text-slate-900">
-      {/* Header */}
-      <header className="fixed top-0 w-full z-50 bg-white/80 backdrop-blur-md border-b border-slate-200">
-        <div className="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
-          <Link href="/">
-            <a className="flex items-center gap-2 group">
-              <ArrowLeft className="w-5 h-5 text-slate-500 group-hover:text-sky-600 transition-colors" />
-              <span className="font-display font-bold text-slate-900 uppercase tracking-wider">Volver</span>
-            </a>
-          </Link>
-          <div className="flex items-center gap-2">
-            <img src={logo} alt="Paraguay Industrial Hub" className="h-12 w-auto object-contain" />
-          </div>
-        </div>
-      </header>
+    <div className="min-h-screen bg-white selection:bg-sky-200 selection:text-slate-900">
+      <Navbar />
 
       <main className="pt-32 pb-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -87,34 +60,34 @@ export default function ParaguayInfo() {
             className="text-center mb-20"
           >
             <h1 className="text-4xl md:text-6xl font-display font-bold text-slate-900 mb-6 uppercase tracking-tight">
-              Información Estratégica
+              La Plataforma Macroeconómica <br/><span className="text-sky-600">más Estable de la Región</span>
             </h1>
             <p className="text-xl text-slate-600 max-w-3xl mx-auto font-light leading-relaxed">
-              Descubra por qué Paraguay se ha consolidado como el destino más competitivo para la relocalización industrial en Sudamérica.
+              El Sistema 10-10-10 es la base impositiva estándar que posiciona a Paraguay como el hub de inversión más competitivo de Sudamérica.
             </p>
           </motion.div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-24">
+          <div className="grid md:grid-cols-2 gap-8 mb-24">
             {sections.map((section, idx) => (
               <motion.div
                 key={section.title}
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: idx * 0.1 }}
-                className="bg-white p-6 border border-slate-200 hover:border-sky-200 transition-all duration-300 shadow-sm"
+                className="bg-slate-50 p-10 border border-slate-100 hover:border-sky-200 transition-all duration-300 shadow-sm"
               >
-                <div className="flex items-center gap-3 mb-4">
-                  <div className="w-10 h-10 bg-slate-900 text-white flex items-center justify-center">
-                    <section.icon className="w-5 h-5" />
+                <div className="flex items-center gap-4 mb-6">
+                  <div className="w-12 h-12 bg-slate-900 text-white flex items-center justify-center">
+                    <section.icon className="w-6 h-6" />
                   </div>
-                  <h2 className="text-lg font-display font-bold text-slate-900 uppercase tracking-tight">
+                  <h2 className="text-2xl font-display font-bold text-slate-900 uppercase tracking-tight">
                     {section.title}
                   </h2>
                 </div>
-                <ul className="space-y-3">
+                <ul className="space-y-4">
                   {section.content.map((item, i) => (
-                    <li key={i} className="flex gap-2 text-sm text-slate-600 leading-relaxed">
-                      <div className="mt-1.5 w-1 h-1 bg-sky-500 flex-shrink-0" />
+                    <li key={i} className="flex gap-3 text-slate-600 leading-relaxed font-light">
+                      <div className="mt-1.5 w-1.5 h-1.5 bg-sky-500 flex-shrink-0" />
                       {item}
                     </li>
                   ))}
@@ -123,106 +96,48 @@ export default function ParaguayInfo() {
             ))}
           </div>
 
-          {/* Maquila Section */}
-          <motion.section 
-            initial={{ opacity: 0, y: 40 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="bg-slate-900 text-white p-8 md:p-16 relative overflow-hidden"
-          >
-            <div className="relative z-10">
-              <h2 className="text-sky-400 font-display text-lg uppercase tracking-widest mb-4 text-center">Régimen de Maquila</h2>
-              <h3 className="text-3xl md:text-5xl font-display font-bold mb-8 text-center uppercase tracking-tight">
-                Your Low-Cost Gateway to Global Markets
-              </h3>
-              
-              <div className="max-w-4xl mx-auto text-center mb-16">
-                <p className="text-xl text-slate-300 font-light leading-relaxed">
-                  ¿Qué es la Maquila? Es un régimen de incentivo a la inversión donde una empresa en Paraguay produce bienes o servicios para una matriz en el exterior, convirtiendo al país en su centro de producción con costos operativos mínimos.
+          {/* Special Focus Section */}
+          <section className="py-24 border-t border-slate-100">
+            <div className="grid lg:grid-cols-2 gap-16 items-center">
+              <div>
+                <h3 className="text-3xl font-display font-bold text-slate-900 mb-6 uppercase">Energía Excedente y Limpia</h3>
+                <p className="text-slate-600 leading-relaxed mb-8 font-light text-lg">
+                  Paraguay es el mayor exportador de energía hidroeléctrica per cápita del mundo. Con las represas de Itaipú y Yacyretá, garantizamos un suministro ininterrumpido y 100% renovable para operaciones industriales de gran escala.
                 </p>
-              </div>
-
-              <div className="grid md:grid-cols-3 gap-8 mb-16">
-                {maquilaBenefits.map((benefit, i) => (
-                  <div key={i} className="bg-white/5 p-8 border border-white/10 backdrop-blur-sm">
-                    <h4 className="text-sky-400 font-display font-bold uppercase mb-4 text-sm tracking-widest">{benefit.region}</h4>
-                    <p className="text-slate-300 text-sm leading-relaxed">{benefit.advantage}</p>
+                <div className="grid grid-cols-2 gap-8">
+                  <div className="p-6 bg-slate-50 border border-slate-100">
+                    <p className="text-4xl font-display font-bold text-sky-600 mb-2">100%</p>
+                    <p className="text-sm uppercase tracking-widest text-slate-500 font-bold">Renovable</p>
                   </div>
-                ))}
-              </div>
-
-              <div className="grid lg:grid-cols-2 gap-12">
-                <div>
-                  <h4 className="text-2xl font-display font-bold mb-8 uppercase flex items-center gap-3">
-                    <ShieldCheck className="w-8 h-8 text-sky-500" />
-                    El "Cheat Code" Industrial
-                  </h4>
-                  <div className="space-y-6">
-                    <div className="flex gap-4">
-                      <div className="w-12 h-12 rounded-full bg-sky-500/10 flex items-center justify-center flex-shrink-0">
-                        <span className="text-sky-500 font-bold">1%</span>
-                      </div>
-                      <div>
-                        <h5 className="font-display font-bold uppercase text-sm mb-1">Impuesto Único del 1%</h5>
-                        <p className="text-slate-400 text-sm">Pague solo un tributo del 1% sobre el valor agregado o factura de exportación.</p>
-                      </div>
-                    </div>
-                    <div className="flex gap-4">
-                      <div className="w-12 h-12 rounded-full bg-sky-500/10 flex items-center justify-center flex-shrink-0">
-                        <Zap className="w-6 h-6 text-sky-500" />
-                      </div>
-                      <div>
-                        <h5 className="font-display font-bold uppercase text-sm mb-1">Suspensión de Impuestos</h5>
-                        <p className="text-slate-400 text-sm">0% de aranceles de importación para maquinaria e insumos bajo compromiso de re-exportación.</p>
-                      </div>
-                    </div>
-                    <div className="flex gap-4">
-                      <div className="w-12 h-12 rounded-full bg-sky-500/10 flex items-center justify-center flex-shrink-0">
-                        <BarChart3 className="w-6 h-6 text-sky-500" />
-                      </div>
-                      <div>
-                        <h5 className="font-display font-bold uppercase text-sm mb-1">Recupero de IVA Local</h5>
-                        <p className="text-slate-400 text-sm">El IVA pagado en compras locales se devuelve mediante Créditos Fiscales.</p>
-                      </div>
-                    </div>
+                  <div className="p-6 bg-slate-50 border border-slate-100">
+                    <p className="text-4xl font-display font-bold text-sky-600 mb-2">-$45</p>
+                    <p className="text-sm uppercase tracking-widest text-slate-500 font-bold">por MWh</p>
                   </div>
                 </div>
-
-                <div className="bg-white/5 p-8 border border-white/10">
-                  <h4 className="text-2xl font-display font-bold mb-8 uppercase flex items-center gap-3">
-                    <Rocket className="w-8 h-8 text-sky-500" />
-                    Proceso "End-to-End"
-                  </h4>
-                  <ul className="space-y-6">
-                    {[
-                      { t: "Viabilidad Técnica", d: "Analizamos el salto arancelario y origen Mercosur." },
-                      { t: "Aprobación de Programa", d: "Gestionamos su contrato ante el CNIME." },
-                      { t: "Montaje Operativo", d: "Búsqueda de planta y contratación de personal." },
-                      { t: "Cumplimiento Mensual", d: "Soporte legal y contable continuo." }
-                    ].map((step, i) => (
-                      <li key={i} className="flex gap-4">
-                        <span className="text-sky-500 font-display font-bold">0{i+1}.</span>
-                        <div>
-                          <h5 className="font-display font-bold uppercase text-sm mb-1">{step.t}</h5>
-                          <p className="text-slate-400 text-xs">{step.d}</p>
-                        </div>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+              </div>
+              <div className="bg-slate-900 p-12 text-white">
+                <h3 className="text-3xl font-display font-bold mb-6 uppercase">Grado de Inversión</h3>
+                <p className="text-slate-400 leading-relaxed mb-8 font-light">
+                  Recientemente alcanzado, el Grado de Inversión refleja décadas de disciplina fiscal y una apertura económica sin precedentes. Es la garantía de seguridad jurídica para sus activos.
+                </p>
+                <Link href="/servicios">
+                  <a className="inline-flex items-center gap-2 text-sky-400 hover:text-sky-300 transition-colors uppercase tracking-widest font-bold text-sm">
+                    Ver Servicios de Ejecución <ArrowRight className="w-4 h-4" />
+                  </a>
+                </Link>
               </div>
             </div>
-          </motion.section>
+          </section>
         </div>
       </main>
 
-      {/* CTA Footer */}
-      <section className="bg-slate-900 py-20 text-white text-center border-t border-white/10">
+      {/* Final CTA */}
+      <section className="bg-slate-950 py-24 text-white text-center">
         <div className="max-w-3xl mx-auto px-4">
-          <h2 className="text-3xl font-display font-bold mb-8 uppercase">¿Listo para expandirse?</h2>
+          <h2 className="text-3xl md:text-5xl font-display font-bold mb-8 uppercase tracking-tight">Escale su Producción</h2>
           <Link href="/#assessment">
-            <a className="inline-block bg-sky-600 hover:bg-sky-500 text-white px-10 py-4 uppercase tracking-widest font-medium transition-all">
-              Evaluar Factibilidad
+            <a className="inline-block bg-sky-600 hover:bg-sky-500 text-white px-10 py-5 uppercase tracking-widest font-bold transition-all">
+              Evaluación de Factibilidad
             </a>
           </Link>
         </div>

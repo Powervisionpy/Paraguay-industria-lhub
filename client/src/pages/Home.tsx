@@ -6,6 +6,8 @@ import { Link } from "wouter";
 import logo from "@assets/Paraguay_Industrial_Hub-removebg-preview_1771154643609.png";
 import heroVideo from "@assets/Diseño_sin_título_(26)_1771080308908.mp4";
 
+import { Navbar } from "@/components/Navbar";
+
 export default function Home() {
   const scrollRef = useRef(null);
   const { scrollYProgress } = useScroll({
@@ -18,26 +20,7 @@ export default function Home() {
 
   return (
     <div className="min-h-screen bg-slate-50 selection:bg-sky-200 selection:text-slate-900">
-      {/* Navigation */}
-      <nav className="fixed top-0 w-full z-50 px-6 py-4 flex justify-between items-center">
-        <div className="flex items-center gap-2">
-          <img src={logo} alt="Paraguay Industrial Hub" className="h-20 w-auto object-contain" />
-        </div>
-        <div className="flex items-center gap-6">
-          <a href="#about" className="text-white/80 hover:text-white text-xs uppercase tracking-[0.2em] transition-colors border-b border-transparent hover:border-sky-500 pb-1">
-            Sobre Nosotros
-          </a>
-          <Link href="/paraguay-info">
-            <a className="text-white/80 hover:text-white flex items-center gap-2 text-xs uppercase tracking-[0.2em] transition-colors border-b border-transparent hover:border-sky-500 pb-1">
-              <Info className="w-4 h-4" />
-              Información País
-            </a>
-          </Link>
-          <a href="#assessment" className="bg-sky-600 hover:bg-sky-500 text-white px-4 py-2 text-xs uppercase tracking-widest transition-all">
-            Evaluación
-          </a>
-        </div>
-      </nav>
+      <Navbar />
       {/* Hero Section */}
       <section ref={scrollRef} className="relative h-screen overflow-hidden flex items-center justify-center">
         {/* Video Background */}
