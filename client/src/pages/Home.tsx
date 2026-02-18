@@ -3,7 +3,7 @@ import { SmartQuiz } from "@/components/SmartQuiz";
 import { ArrowDown, Battery, TrendingUp, Users, Check, Globe2, Info } from "lucide-react";
 import { useRef } from "react";
 import { Link } from "wouter";
-import logo from "@assets/Paraguay_Industrial_Hub-removebg-preview_1771154643609.png";
+import logo from "@assets/Paraguay_Industrial_Hub__2_-removebg-preview_1771421469726.png";
 import heroVideo from "@assets/Diseño_sin_título_(26)_1771080308908.mp4";
 
 import { Navbar } from "@/components/Navbar";

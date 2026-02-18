@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { Globe2, TrendingUp, Map, Users, Lightbulb, ArrowLeft, ShieldCheck, Zap, BarChart3, Rocket, ArrowRight } from "lucide-react";
-import logo from "@assets/Paraguay_Industrial_Hub-removebg-preview_1771154643609.png";
+import logo from "@assets/Paraguay_Industrial_Hub__2_-removebg-preview_1771421469726.png";
 import { Link } from "wouter";
 import { Navbar } from "@/components/Navbar";
 
