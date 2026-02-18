@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { Navbar } from "@/components/Navbar";
-import { Check, ShieldCheck, Zap, BarChart3, Rocket, ArrowRight } from "lucide-react";
+import { Check, ShieldCheck, Zap, BarChart3, Rocket, ArrowRight, Globe2 } from "lucide-react";
 import { Link } from "wouter";
 
 export default function Maquila() {
