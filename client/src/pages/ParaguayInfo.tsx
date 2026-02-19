@@ -108,7 +108,7 @@ export default function ParaguayInfo() {
                 Paraguay alcanza el <span className="text-sky-600">Grado de Inversión</span>
               </h2>
               <p className="text-lg text-slate-600 font-light leading-relaxed">
-                En diciembre de 2025, <span className="font-bold text-slate-900">Standard & Poor's (S&P) Global Ratings</span> elevó la calificación soberana de Paraguay a <span className="bg-sky-50 px-2 font-bold text-sky-700">'BBB-'</span> con perspectiva estable. Asimismo, la calificación soberana se sitúa en <span className="bg-slate-100 px-2 font-bold text-slate-900">“Baa3”</span>, consolidando la seguridad jurídica y estabilidad para el capital extranjero.
+                En diciembre de 2025, <span className="font-bold text-slate-900">Standard & Poor's (S&P) Global Ratings</span> elevó la calificación soberana de Paraguay a <span className="bg-sky-50 px-2 font-bold text-sky-700">'BBB-'</span> con perspectiva estable. Asimismo, <span className="font-bold text-slate-900">Moody’s</span> otorgó la calificación soberana de <span className="bg-slate-100 px-2 font-bold text-slate-900">“Baa3”</span>, consolidando la seguridad jurídica y estabilidad para el capital extranjero.
               </p>
             </div>
             <div className="bg-slate-50 p-8 border border-slate-100 flex flex-col justify-center text-center space-y-4">
@@ -118,7 +118,7 @@ export default function ParaguayInfo() {
                 <p className="text-[10px] uppercase tracking-widest text-sky-600/60 font-bold">Stable Outlook</p>
               </div>
               <div className="pt-4 border-t border-slate-200">
-                <p className="text-xs uppercase tracking-widest text-slate-400 mb-1">Investment Grade</p>
+                <p className="text-xs uppercase tracking-widest text-slate-400 mb-1">Moody’s Ratings</p>
                 <p className="text-4xl font-display font-bold text-slate-900 tracking-tighter">Baa3</p>
               </div>
             </div>
