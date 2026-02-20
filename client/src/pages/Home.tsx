@@ -246,9 +246,9 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="text-center mb-16">
             <h2 className="text-sky-600 font-display text-lg uppercase tracking-widest mb-4">Start Your Journey</h2>
-            <h3 className="text-4xl md:text-5xl font-display font-bold text-slate-900 mb-6">Industrial Feasibility Assessment</h3>
-            <p className="text-slate-600 text-lg max-w-2xl mx-auto">
-              Complete our smart diagnostic tool to receive a customized report on how your industry can thrive in Paraguay.
+            <h3 className="text-4xl md:text-5xl font-display font-bold text-slate-900 mb-6 uppercase">Evaluación de Factibilidad Industrial</h3>
+            <p className="text-slate-600 text-lg max-w-2xl mx-auto font-light">
+              Complete nuestra herramienta de diagnóstico inteligente para recibir un informe personalizado sobre cómo su industria puede prosperar en Paraguay.
             </p>
           </div>
 
@@ -266,17 +266,17 @@ export default function Home() {
                   Paraguay Industrial Hub
                 </span>
               </div>
-              <p className="max-w-md leading-relaxed mb-6">
-                Your strategic partner for industrial relocation. We bridge the gap between global capital and Paraguay's competitive advantages.
+              <p className="max-w-md leading-relaxed mb-6 font-light">
+                Su socio estratégico para la relocalización industrial. Cerramos la brecha entre el capital global y las ventajas competitivas de Paraguay.
               </p>
-              <div className="text-sm">
-                &copy; {new Date().getFullYear()} Paraguay Industrial Hub. All rights reserved.
+              <div className="text-sm font-light">
+                &copy; {new Date().getFullYear()} Paraguay Industrial Hub. Todos los derechos reservados.
               </div>
             </div>
             
             <div>
-              <h4 className="text-white font-display uppercase tracking-widest mb-6">Knowledge</h4>
-              <ul className="space-y-4">
+              <h4 className="text-white font-display uppercase tracking-widest mb-6 text-sm font-bold">Conocimiento</h4>
+              <ul className="space-y-4 font-light">
                 <li><a href="#about" className="hover:text-sky-400 transition-colors">Sobre Nosotros</a></li>
                 <li><Link href="/paraguay-info"><a className="hover:text-sky-400 transition-colors">Información País</a></Link></li>
                 <li><a href="#" className="hover:text-sky-400 transition-colors">Casos de Éxito</a></li>
@@ -285,20 +285,20 @@ export default function Home() {
             </div>
             
             <div>
-              <h4 className="text-white font-display uppercase tracking-widest mb-6">Services</h4>
-              <ul className="space-y-4">
-                <li><a href="#" className="hover:text-sky-400 transition-colors">Site Selection</a></li>
-                <li><a href="#" className="hover:text-sky-400 transition-colors">Legal & Fiscal Advisory</a></li>
-                <li><a href="#" className="hover:text-sky-400 transition-colors">Construction Management</a></li>
-                <li><a href="#" className="hover:text-sky-400 transition-colors">Talent Acquisition</a></li>
+              <h4 className="text-white font-display uppercase tracking-widest mb-6 text-sm font-bold">Servicios</h4>
+              <ul className="space-y-4 font-light">
+                <li><Link href="/servicios"><a className="hover:text-sky-400 transition-colors">Soft Landing</a></Link></li>
+                <li><Link href="/maquila"><a className="hover:text-sky-400 transition-colors">Régimen de Maquila</a></Link></li>
+                <li><Link href="/servicios"><a className="hover:text-sky-400 transition-colors">Asesoría Legal & Banca</a></Link></li>
+                <li><Link href="/servicios"><a className="hover:text-sky-400 transition-colors">Gestión Back Office</a></Link></li>
               </ul>
             </div>
 
             <div>
-              <h4 className="text-white font-display uppercase tracking-widest mb-6">Contact</h4>
-              <ul className="space-y-4">
+              <h4 className="text-white font-display uppercase tracking-widest mb-6 text-sm font-bold">Contacto</h4>
+              <ul className="space-y-4 font-light">
                 <li>Asunción, Paraguay</li>
-                <li>World Trade Center, Tower 2</li>
+                <li>World Trade Center, Torre 2</li>
                 <li><a href="mailto:info@paraguayhub.com" className="text-sky-400 hover:underline">info@paraguayhub.com</a></li>
               </ul>
             </div>
