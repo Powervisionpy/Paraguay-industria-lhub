@@ -10,7 +10,6 @@ import {
   ChevronLeft, 
   CheckCircle2, 
   Factory, 
-  Zap, 
   TrendingUp, 
   UserCircle 
 } from "lucide-react";
@@ -65,7 +64,6 @@ export function SmartQuiz() {
         fieldsToValidate = ["companyName", "headquartersCountry", "sector", "productDescription"];
         break;
       case 3:
-        // En el paso 3, el botón es de "Submit", no "Next"
         return;
     }
 
@@ -80,11 +78,8 @@ export function SmartQuiz() {
   };
 
   const onSubmit = async (data: InsertLead) => {
-    // Validar el último paso antes de enviar
     const isValid = await form.trigger(["knowsMaquila", "investmentRange", "timeline", "productionDestination"]);
-    console.log("Form validation on submit:", isValid, form.getValues());
     if (!isValid) {
-      console.log("Validation errors:", form.formState.errors);
       toast({
         variant: "destructive",
         title: "Campos incompletos",
@@ -97,8 +92,8 @@ export function SmartQuiz() {
       onSuccess: () => {
         setIsSuccess(true);
         toast({
-          title: "Evaluación Recibida",
-          description: "Nuestro equipo está analizando su perfil. Recibirá un reporte pronto.",
+          title: "Formulario enviado",
+          description: "Muchas gracias, nos pondremos en contacto con ustedes a la brevedad posible.",
         });
       },
       onError: (error) => {
@@ -113,14 +108,15 @@ export function SmartQuiz() {
 
   if (isSuccess) {
     return (
-      <div className="w-full max-w-2xl mx-auto p-8 bg-white shadow-2xl border border-slate-100 text-center animate-in fade-in zoom-in duration-500">
-        <div className="flex justify-center mb-6">
-          <CheckCircle2 className="w-20 h-20 text-emerald-600" />
+      <div className="w-full max-w-2xl mx-auto p-12 bg-white shadow-2xl border border-slate-100 text-center animate-in fade-in zoom-in duration-500">
+        <div className="flex justify-center mb-8">
+          <div className="w-20 h-20 bg-emerald-50 rounded-full flex items-center justify-center">
+            <CheckCircle2 className="w-12 h-12 text-emerald-600" />
+          </div>
         </div>
-        <h2 className="text-3xl font-display text-slate-900 mb-4">Evaluación Enviada</h2>
-        <p className="text-slate-600 text-lg mb-8">
-          Su perfil industrial ha sido transmitido de forma segura a nuestro equipo de análisis.
-          Nos pondremos en contacto con usted en las próximas 24 horas con un informe preliminar de factibilidad.
+        <h2 className="text-3xl font-display text-slate-900 mb-6 uppercase tracking-tight">Formulario enviado</h2>
+        <p className="text-slate-600 text-lg mb-10 font-light leading-relaxed">
+          Muchas gracias nos podremos en contacto con ustedes en la brevedad posible.
         </p>
         <Button 
           variant="outline" 
@@ -129,9 +125,9 @@ export function SmartQuiz() {
             setCurrentStep(1);
             form.reset();
           }}
-          className="uppercase tracking-widest"
+          className="uppercase tracking-widest px-8 py-6 h-auto border-slate-200 hover:bg-slate-50 transition-all"
         >
-          Nueva Evaluación
+          Volver al inicio
         </Button>
       </div>
     );
@@ -179,17 +175,26 @@ export function SmartQuiz() {
               className="min-h-[400px]"
             >
               {currentStep === 1 && (
-                <div className="space-y-6">
-                  <div className="grid md:grid-cols-2 gap-6">
-                    <div className="space-y-2">
-                      <Label>Nombre y Apellido</Label>
-                      <Input {...form.register("name")} placeholder="Ej. Juan Pérez" />
-                      {form.formState.errors.name && <p className="text-red-500 text-sm">{form.formState.errors.name.message}</p>}
+                <div className="space-y-8">
+                  <div className="grid md:grid-cols-2 gap-8">
+                    <div className="space-y-3">
+                      <Label className="text-slate-700 font-medium">Nombre y Apellido</Label>
+                      <Input 
+                        {...form.register("name")} 
+                        placeholder="Ej. Juan Pérez" 
+                        className="h-12 bg-slate-50 border-slate-200 focus:ring-2 focus:ring-sky-500/20 transition-all"
+                      />
+                      {form.formState.errors.name && <p className="text-red-500 text-xs mt-1">{form.formState.errors.name.message}</p>}
                     </div>
-                    <div className="space-y-2">
-                      <Label>Cargo / Relación con la Empresa</Label>
-                      <Select onValueChange={(val) => form.setValue("role", val)} defaultValue={form.getValues("role")}>
-                        <SelectTrigger><SelectValue placeholder="Seleccione su cargo" /></SelectTrigger>
+                    <div className="space-y-3">
+                      <Label className="text-slate-700 font-medium">Cargo / Relación con la Empresa</Label>
+                      <Select 
+                        onValueChange={(val) => form.setValue("role", val)} 
+                        defaultValue={form.getValues("role")}
+                      >
+                        <SelectTrigger className="h-12 bg-slate-50 border-slate-200 focus:ring-2 focus:ring-sky-500/20 transition-all">
+                          <SelectValue placeholder="Seleccione su cargo" />
+                        </SelectTrigger>
                         <SelectContent>
                           <SelectItem value="owner">Propietario / Socio</SelectItem>
                           <SelectItem value="manager">Gerente / Director</SelectItem>
@@ -199,44 +204,72 @@ export function SmartQuiz() {
                         </SelectContent>
                       </Select>
                       {form.watch("role") === "other" && (
-                        <Input {...form.register("roleDetail")} placeholder="Especifique su cargo" className="mt-2" />
+                        <Input 
+                          {...form.register("roleDetail")} 
+                          placeholder="Especifique su cargo" 
+                          className="mt-3 h-12 bg-slate-50 border-slate-200 focus:ring-2 focus:ring-sky-500/20 transition-all" 
+                        />
                       )}
                     </div>
                   </div>
-                  <div className="grid md:grid-cols-2 gap-6">
-                    <div className="space-y-2">
-                      <Label>Teléfono / WhatsApp</Label>
-                      <Input {...form.register("phone")} placeholder="+595 ..." />
+                  <div className="grid md:grid-cols-2 gap-8">
+                    <div className="space-y-3">
+                      <Label className="text-slate-700 font-medium">Teléfono / WhatsApp</Label>
+                      <Input 
+                        {...form.register("phone")} 
+                        placeholder="+595 ..." 
+                        className="h-12 bg-slate-50 border-slate-200 focus:ring-2 focus:ring-sky-500/20 transition-all"
+                      />
                     </div>
-                    <div className="space-y-2">
-                      <Label>Correo electrónico</Label>
-                      <Input {...form.register("email")} type="email" placeholder="email@empresa.com" />
+                    <div className="space-y-3">
+                      <Label className="text-slate-700 font-medium">Correo electrónico</Label>
+                      <Input 
+                        {...form.register("email")} 
+                        type="email" 
+                        placeholder="email@empresa.com" 
+                        className="h-12 bg-slate-50 border-slate-200 focus:ring-2 focus:ring-sky-500/20 transition-all"
+                      />
                     </div>
                   </div>
                 </div>
               )}
 
               {currentStep === 2 && (
-                <div className="space-y-6">
-                  <div className="grid md:grid-cols-2 gap-6">
-                    <div className="space-y-2">
-                      <Label>Nombre de la Empresa</Label>
-                      <Input {...form.register("companyName")} />
+                <div className="space-y-8">
+                  <div className="grid md:grid-cols-2 gap-8">
+                    <div className="space-y-3">
+                      <Label className="text-slate-700 font-medium">Nombre de la Empresa</Label>
+                      <Input 
+                        {...form.register("companyName")} 
+                        className="h-12 bg-slate-50 border-slate-200 focus:ring-2 focus:ring-sky-500/20 transition-all"
+                      />
                     </div>
-                    <div className="space-y-2">
-                      <Label>País de la Matriz</Label>
-                      <Input {...form.register("headquartersCountry")} />
+                    <div className="space-y-3">
+                      <Label className="text-slate-700 font-medium">País de la Matriz / Casa Central</Label>
+                      <Input 
+                        {...form.register("headquartersCountry")} 
+                        className="h-12 bg-slate-50 border-slate-200 focus:ring-2 focus:ring-sky-500/20 transition-all"
+                      />
                     </div>
                   </div>
-                  <div className="grid md:grid-cols-2 gap-6">
-                    <div className="space-y-2">
-                      <Label>Sitio Web (Opcional)</Label>
-                      <Input {...form.register("website")} placeholder="www.empresa.com" />
+                  <div className="grid md:grid-cols-2 gap-8">
+                    <div className="space-y-3">
+                      <Label className="text-slate-700 font-medium">Sitio Web (si posee)</Label>
+                      <Input 
+                        {...form.register("website")} 
+                        placeholder="www.empresa.com" 
+                        className="h-12 bg-slate-50 border-slate-200 focus:ring-2 focus:ring-sky-500/20 transition-all"
+                      />
                     </div>
-                    <div className="space-y-2">
-                      <Label>Industria / Sector</Label>
-                      <Select onValueChange={(val) => form.setValue("sector", val)} defaultValue={form.getValues("sector")}>
-                        <SelectTrigger><SelectValue placeholder="Seleccione sector" /></SelectTrigger>
+                    <div className="space-y-3">
+                      <Label className="text-slate-700 font-medium">Industria / Sector</Label>
+                      <Select 
+                        onValueChange={(val) => form.setValue("sector", val)} 
+                        defaultValue={form.getValues("sector")}
+                      >
+                        <SelectTrigger className="h-12 bg-slate-50 border-slate-200 focus:ring-2 focus:ring-sky-500/20 transition-all">
+                          <SelectValue placeholder="Seleccione sector" />
+                        </SelectTrigger>
                         <SelectContent className="max-h-[300px]">
                           <SelectItem value="agri">Agricultura y Ganadería</SelectItem>
                           <SelectItem value="food">Alimentos y Bebidas</SelectItem>
@@ -263,27 +296,37 @@ export function SmartQuiz() {
                         </SelectContent>
                       </Select>
                       {form.watch("sector") === "other" && (
-                        <Input {...form.register("sectorDetail")} placeholder="Especifique sector" className="mt-2" />
+                        <Input 
+                          {...form.register("sectorDetail")} 
+                          placeholder="Especifique sector" 
+                          className="mt-3 h-12 bg-slate-50 border-slate-200 focus:ring-2 focus:ring-sky-500/20 transition-all" 
+                        />
                       )}
                     </div>
                   </div>
-                  <div className="space-y-2">
-                    <Label>Descripción del producto a fabricar</Label>
-                    <Input {...form.register("productDescription")} placeholder="Breve descripción..." />
+                  <div className="space-y-3">
+                    <Label className="text-slate-700 font-medium">Descripción breve del producto que fabrican / desean fabricar</Label>
+                    <Input 
+                      {...form.register("productDescription")} 
+                      placeholder="Breve descripción..." 
+                      className="h-12 bg-slate-50 border-slate-200 focus:ring-2 focus:ring-sky-500/20 transition-all"
+                    />
                   </div>
                 </div>
               )}
 
               {currentStep === 3 && (
-                <div className="space-y-6">
-                  <div className="grid md:grid-cols-2 gap-6">
-                    <div className="space-y-2">
-                      <Label>¿Conoce la Ley de Maquila?</Label>
+                <div className="space-y-8">
+                  <div className="grid md:grid-cols-2 gap-8">
+                    <div className="space-y-3">
+                      <Label className="text-slate-700 font-medium">¿Conoce la Ley de Maquila de Paraguay?</Label>
                       <Select 
                         onValueChange={(val) => form.setValue("knowsMaquila", val)}
                         defaultValue={form.getValues("knowsMaquila")}
                       >
-                        <SelectTrigger><SelectValue placeholder="Seleccione una opción" /></SelectTrigger>
+                        <SelectTrigger className="h-12 bg-slate-50 border-slate-200 focus:ring-2 focus:ring-sky-500/20 transition-all">
+                          <SelectValue placeholder="Seleccione una opción" />
+                        </SelectTrigger>
                         <SelectContent>
                           <SelectItem value="yes">Sí</SelectItem>
                           <SelectItem value="no">No</SelectItem>
@@ -291,16 +334,18 @@ export function SmartQuiz() {
                         </SelectContent>
                       </Select>
                       {form.formState.errors.knowsMaquila && (
-                        <p className="text-red-500 text-sm">{form.formState.errors.knowsMaquila.message}</p>
+                        <p className="text-red-500 text-xs mt-1">{form.formState.errors.knowsMaquila.message}</p>
                       )}
                     </div>
-                    <div className="space-y-2">
-                      <Label>Inversión estimada (USD)</Label>
+                    <div className="space-y-3">
+                      <Label className="text-slate-700 font-medium">Monto estimado de inversión (USD)</Label>
                       <Select 
                         onValueChange={(val) => form.setValue("investmentRange", val)}
                         defaultValue={form.getValues("investmentRange")}
                       >
-                        <SelectTrigger><SelectValue placeholder="Rango de inversión" /></SelectTrigger>
+                        <SelectTrigger className="h-12 bg-slate-50 border-slate-200 focus:ring-2 focus:ring-sky-500/20 transition-all">
+                          <SelectValue placeholder="Rango de inversión" />
+                        </SelectTrigger>
                         <SelectContent>
                           <SelectItem value="<500k">&lt; 500.000</SelectItem>
                           <SelectItem value="500k-1m">500.000 – 1.000.000</SelectItem>
@@ -311,18 +356,20 @@ export function SmartQuiz() {
                         </SelectContent>
                       </Select>
                       {form.formState.errors.investmentRange && (
-                        <p className="text-red-500 text-sm">{form.formState.errors.investmentRange.message}</p>
+                        <p className="text-red-500 text-xs mt-1">{form.formState.errors.investmentRange.message}</p>
                       )}
                     </div>
                   </div>
-                  <div className="grid md:grid-cols-2 gap-6">
-                    <div className="space-y-2">
-                      <Label>Inicio de operaciones</Label>
+                  <div className="grid md:grid-cols-2 gap-8">
+                    <div className="space-y-3">
+                      <Label className="text-slate-700 font-medium">Fecha estimada para iniciar operaciones</Label>
                       <Select 
                         onValueChange={(val) => form.setValue("timeline", val)}
                         defaultValue={form.getValues("timeline")}
                       >
-                        <SelectTrigger><SelectValue placeholder="Fecha estimada" /></SelectTrigger>
+                        <SelectTrigger className="h-12 bg-slate-50 border-slate-200 focus:ring-2 focus:ring-sky-500/20 transition-all">
+                          <SelectValue placeholder="Fecha estimada" />
+                        </SelectTrigger>
                         <SelectContent>
                           <SelectItem value="6m">Próximos 6 meses</SelectItem>
                           <SelectItem value="6-12m">6 – 12 meses</SelectItem>
@@ -330,14 +377,18 @@ export function SmartQuiz() {
                         </SelectContent>
                       </Select>
                       {form.formState.errors.timeline && (
-                        <p className="text-red-500 text-sm">{form.formState.errors.timeline.message}</p>
+                        <p className="text-red-500 text-xs mt-1">{form.formState.errors.timeline.message}</p>
                       )}
                     </div>
-                    <div className="space-y-2">
-                      <Label>Destino de la producción</Label>
-                      <Input {...form.register("productionDestination")} placeholder="País/es destino" />
+                    <div className="space-y-3">
+                      <Label className="text-slate-700 font-medium">Destino de la producción (país/es)</Label>
+                      <Input 
+                        {...form.register("productionDestination")} 
+                        placeholder="Ej. Brasil, Argentina, Europa" 
+                        className="h-12 bg-slate-50 border-slate-200 focus:ring-2 focus:ring-sky-500/20 transition-all"
+                      />
                       {form.formState.errors.productionDestination && (
-                        <p className="text-red-500 text-sm">{form.formState.errors.productionDestination.message}</p>
+                        <p className="text-red-500 text-xs mt-1">{form.formState.errors.productionDestination.message}</p>
                       )}
                     </div>
                   </div>
