@@ -65,7 +65,8 @@ export function SmartQuiz() {
         fieldsToValidate = ["companyName", "headquartersCountry", "sector", "productDescription"];
         break;
       case 3:
-        break;
+        // En el paso 3, el botón es de "Submit", no "Next"
+        return;
     }
 
     const isValid = await form.trigger(fieldsToValidate);
@@ -78,7 +79,20 @@ export function SmartQuiz() {
     setCurrentStep((prev) => Math.max(prev - 1, 1));
   };
 
-  const onSubmit = (data: InsertLead) => {
+  const onSubmit = async (data: InsertLead) => {
+    // Validar el último paso antes de enviar
+    const isValid = await form.trigger(["knowsMaquila", "investmentRange", "timeline", "productionDestination"]);
+    console.log("Form validation on submit:", isValid, form.getValues());
+    if (!isValid) {
+      console.log("Validation errors:", form.formState.errors);
+      toast({
+        variant: "destructive",
+        title: "Campos incompletos",
+        description: "Por favor complete todos los campos requeridos en el paso 3.",
+      });
+      return;
+    }
+
     createLead.mutate(data, {
       onSuccess: () => {
         setIsSuccess(true);
@@ -265,7 +279,10 @@ export function SmartQuiz() {
                   <div className="grid md:grid-cols-2 gap-6">
                     <div className="space-y-2">
                       <Label>¿Conoce la Ley de Maquila?</Label>
-                      <Select onValueChange={(val) => form.setValue("knowsMaquila", val)}>
+                      <Select 
+                        onValueChange={(val) => form.setValue("knowsMaquila", val)}
+                        defaultValue={form.getValues("knowsMaquila")}
+                      >
                         <SelectTrigger><SelectValue placeholder="Seleccione una opción" /></SelectTrigger>
                         <SelectContent>
                           <SelectItem value="yes">Sí</SelectItem>
@@ -273,10 +290,16 @@ export function SmartQuiz() {
                           <SelectItem value="basic">Tengo nociones básicas</SelectItem>
                         </SelectContent>
                       </Select>
+                      {form.formState.errors.knowsMaquila && (
+                        <p className="text-red-500 text-sm">{form.formState.errors.knowsMaquila.message}</p>
+                      )}
                     </div>
                     <div className="space-y-2">
                       <Label>Inversión estimada (USD)</Label>
-                      <Select onValueChange={(val) => form.setValue("investmentRange", val)}>
+                      <Select 
+                        onValueChange={(val) => form.setValue("investmentRange", val)}
+                        defaultValue={form.getValues("investmentRange")}
+                      >
                         <SelectTrigger><SelectValue placeholder="Rango de inversión" /></SelectTrigger>
                         <SelectContent>
                           <SelectItem value="<500k">&lt; 500.000</SelectItem>
@@ -287,12 +310,18 @@ export function SmartQuiz() {
                           <SelectItem value=">10m">&gt; 10.000.000</SelectItem>
                         </SelectContent>
                       </Select>
+                      {form.formState.errors.investmentRange && (
+                        <p className="text-red-500 text-sm">{form.formState.errors.investmentRange.message}</p>
+                      )}
                     </div>
                   </div>
                   <div className="grid md:grid-cols-2 gap-6">
                     <div className="space-y-2">
                       <Label>Inicio de operaciones</Label>
-                      <Select onValueChange={(val) => form.setValue("timeline", val)}>
+                      <Select 
+                        onValueChange={(val) => form.setValue("timeline", val)}
+                        defaultValue={form.getValues("timeline")}
+                      >
                         <SelectTrigger><SelectValue placeholder="Fecha estimada" /></SelectTrigger>
                         <SelectContent>
                           <SelectItem value="6m">Próximos 6 meses</SelectItem>
@@ -300,10 +329,16 @@ export function SmartQuiz() {
                           <SelectItem value=">12m">Más de 12 meses</SelectItem>
                         </SelectContent>
                       </Select>
+                      {form.formState.errors.timeline && (
+                        <p className="text-red-500 text-sm">{form.formState.errors.timeline.message}</p>
+                      )}
                     </div>
                     <div className="space-y-2">
                       <Label>Destino de la producción</Label>
                       <Input {...form.register("productionDestination")} placeholder="País/es destino" />
+                      {form.formState.errors.productionDestination && (
+                        <p className="text-red-500 text-sm">{form.formState.errors.productionDestination.message}</p>
+                      )}
                     </div>
                   </div>
                 </div>
