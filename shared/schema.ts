@@ -5,27 +5,27 @@ import { z } from "zod";
 
 export const leads = pgTable("leads", {
   id: serial("id").primaryKey(),
-  // Profile
-  capitalOrigin: text("capital_origin").notNull(),
-  projectType: text("project_type").notNull(), // Greenfield, Nearshoring, Logistics Hub
-  
-  // Technical
-  sector: text("sector").notNull(), // Pharma, Machinery, Plastics, Food, Tech
-  certifications: text("certifications"), // GMP, ISO, etc.
-  powerRequirement: text("power_requirement").notNull(), // Low, Medium, High
-  surfaceArea: text("surface_area").notNull(),
-  
-  // Fiscal & Timeline
-  fiscalRegime: text("fiscal_regime").notNull(), // Maquila, 60/90, Free Zone
-  investmentRange: text("investment_range").notNull(),
-  timeline: text("timeline").notNull(), // Immediate, 6-12m, Exploratory
-  
-  // Authority
+  // 1. Información de Contacto
+  name: text("name").notNull(),
   role: text("role").notNull(),
-  linkedInUrl: text("linkedin_url").notNull(),
-  email: text("email").notNull(), // Needed for the auto-response
-  name: text("name").notNull(),   // Needed for the auto-response
-  
+  roleDetail: text("role_detail"), // Para "Otro (especificar)"
+  phone: text("phone").notNull(),
+  email: text("email").notNull(),
+
+  // 2. Información de la Empresa
+  companyName: text("company_name").notNull(),
+  headquartersCountry: text("headquarters_country").notNull(),
+  website: text("website"),
+  sector: text("sector").notNull(),
+  sectorDetail: text("sector_detail"), // Para "Otros (especificar)"
+  productDescription: text("product_description").notNull(),
+
+  // 3. Proyecto en Paraguay
+  knowsMaquila: text("knows_maquila").notNull(), // Sí, No, Nociones básicas
+  investmentRange: text("investment_range").notNull(),
+  timeline: text("timeline").notNull(),
+  productionDestination: text("production_destination").notNull(),
+
   createdAt: timestamp("created_at").defaultNow(),
 });
 
