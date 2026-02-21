@@ -79,14 +79,14 @@ export function SmartQuiz() {
   };
 
   const onSubmit = async (data: InsertLead) => {
-    // Validamos manualmente los campos del paso 3 antes de proceder
+    // Validamos manualmente los campos del paso 3 para asegurar que no se envíe vacío
     const isValid = await form.trigger(["knowsMaquila", "investmentRange", "timeline", "productionDestination"]);
     
     if (!isValid) {
       toast({
         variant: "destructive",
         title: "Campos incompletos",
-        description: "Por favor complete todos los campos requeridos en el paso 3.",
+        description: "Por favor complete todos los campos requeridos en el paso 3 antes de enviar.",
       });
       return;
     }

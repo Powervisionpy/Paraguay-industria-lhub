@@ -239,18 +239,26 @@ export default function Home() {
         </div>
       </section>
       {/* Smart Quiz Section */}
-      <section id="assessment" className="py-24 bg-slate-50 relative overflow-hidden">
+      <section id="assessment" className="py-32 bg-slate-50 relative overflow-hidden">
         {/* Background Decorative Elements */}
         <div className="absolute top-0 right-0 w-1/2 h-full bg-slate-100 -skew-x-12 translate-x-1/4 pointer-events-none" />
         
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="text-center mb-16">
-            <h2 className="text-sky-600 font-display text-5xl md:text-8xl uppercase tracking-[0.15em] mb-8 font-black drop-shadow-sm">
-              Start Your Journey
-            </h2>
-            <p className="text-slate-600 text-xl md:text-2xl max-w-4xl mx-auto font-light leading-relaxed border-t border-slate-200 pt-8 italic">
-              Complete este formulario para que podamos conocer mejor su empresa y ponernos en contacto para asesorarlo sobre oportunidades industriales en Paraguay.
-            </p>
+          <div className="text-center mb-20">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.8 }}
+            >
+              <h2 className="text-sky-600 font-display text-6xl md:text-9xl uppercase tracking-[0.2em] mb-10 font-black drop-shadow-md leading-none">
+                Start Your <br className="hidden md:block" /> Journey
+              </h2>
+              <div className="w-24 h-2 bg-sky-500 mx-auto mb-10" />
+              <p className="text-slate-700 text-xl md:text-3xl max-w-5xl mx-auto font-light leading-relaxed pt-10 border-t border-slate-200">
+                Complete este formulario para que podamos conocer mejor su empresa y ponernos en contacto para asesorarlo sobre oportunidades industriales en Paraguay.
+              </p>
+            </motion.div>
           </div>
 
           <SmartQuiz />
