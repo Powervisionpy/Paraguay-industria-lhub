@@ -78,7 +78,19 @@ export function SmartQuiz() {
     setCurrentStep((prev) => Math.max(prev - 1, 1));
   };
 
-  const onSubmit = (data: InsertLead) => {
+  const onSubmit = async (data: InsertLead) => {
+    // Validamos manualmente los campos del paso 3 antes de proceder
+    const isValid = await form.trigger(["knowsMaquila", "investmentRange", "timeline", "productionDestination"]);
+    
+    if (!isValid) {
+      toast({
+        variant: "destructive",
+        title: "Campos incompletos",
+        description: "Por favor complete todos los campos requeridos en el paso 3.",
+      });
+      return;
+    }
+
     createLead.mutate(data, {
       onSuccess: () => {
         setIsSuccess(true);
