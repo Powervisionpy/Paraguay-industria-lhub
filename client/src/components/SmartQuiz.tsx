@@ -64,6 +64,7 @@ export function SmartQuiz() {
         fieldsToValidate = ["companyName", "headquartersCountry", "sector", "productDescription"];
         break;
       case 3:
+        // El botón en el paso 3 es de tipo submit, react-hook-form manejará la validación
         return;
     }
 
@@ -77,17 +78,7 @@ export function SmartQuiz() {
     setCurrentStep((prev) => Math.max(prev - 1, 1));
   };
 
-  const onSubmit = async (data: InsertLead) => {
-    const isValid = await form.trigger(["knowsMaquila", "investmentRange", "timeline", "productionDestination"]);
-    if (!isValid) {
-      toast({
-        variant: "destructive",
-        title: "Campos incompletos",
-        description: "Por favor complete todos los campos requeridos en el paso 3.",
-      });
-      return;
-    }
-
+  const onSubmit = (data: InsertLead) => {
     createLead.mutate(data, {
       onSuccess: () => {
         setIsSuccess(true);

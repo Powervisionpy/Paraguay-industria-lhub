@@ -245,8 +245,8 @@ export default function Home() {
         
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="text-center mb-16">
-            <h2 className="text-sky-600 font-display text-lg uppercase tracking-widest mb-4">Start Your Journey</h2>
-            <p className="text-slate-600 text-lg max-w-2xl mx-auto font-light leading-relaxed">
+            <h2 className="text-sky-600 font-display text-4xl md:text-6xl uppercase tracking-widest mb-6 font-bold">Start Your Journey</h2>
+            <p className="text-slate-600 text-lg md:text-xl max-w-3xl mx-auto font-light leading-relaxed">
               Complete este formulario para que podamos conocer mejor su empresa y ponernos en contacto para asesorarlo sobre oportunidades industriales en Paraguay.
             </p>
           </div>
