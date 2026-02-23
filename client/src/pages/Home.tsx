@@ -26,8 +26,6 @@ export default function Home() {
         {/* Video Background */}
         <div className="absolute inset-0 z-0">
           <div className="absolute inset-0 bg-slate-900/60 z-10" />
-          {/* Industrial Video Placeholder */}
-          {/* https://www.pexels.com/video/aerial-view-of-cargo-ship-853866/ */}
           <video 
             autoPlay 
             loop 
@@ -256,7 +254,7 @@ export default function Home() {
               </h2>
               <div className="w-24 h-2 bg-sky-500 mx-auto mb-10" />
               <p className="text-slate-700 text-xl md:text-3xl max-w-5xl mx-auto font-light leading-relaxed pt-10 border-t border-slate-200">
-                Complete este formulario para que podamos conocer mejor su empresa y ponernos en contacto para asesorarlo sobre oportunidades industriales en Paraguay.
+                Please complete this form so we can better understand your company and get in touch to advise you on industrial opportunities in Paraguay.
               </p>
             </motion.div>
           </div>
@@ -276,38 +274,38 @@ export default function Home() {
                 </span>
               </div>
               <p className="max-w-md leading-relaxed mb-6 font-light">
-                Su socio estratégico para la relocalización industrial. Cerramos la brecha entre el capital global y las ventajas competitivas de Paraguay.
+                Your strategic partner for industrial relocation. We close the gap between global capital and Paraguay's competitive advantages.
               </p>
               <div className="text-sm font-light">
-                &copy; {new Date().getFullYear()} Paraguay Industrial Hub. Todos los derechos reservados.
+                &copy; {new Date().getFullYear()} Paraguay Industrial Hub. All rights reserved.
               </div>
             </div>
             
             <div>
-              <h4 className="text-white font-display uppercase tracking-widest mb-6 text-sm font-bold">Conocimiento</h4>
+              <h4 className="text-white font-display uppercase tracking-widest mb-6 text-sm font-bold">Knowledge</h4>
               <ul className="space-y-4 font-light">
-                <li><a href="#about" className="hover:text-sky-400 transition-colors">Sobre Nosotros</a></li>
-                <li><Link href="/paraguay-info"><a className="hover:text-sky-400 transition-colors">Información País</a></Link></li>
-                <li><a href="#" className="hover:text-sky-400 transition-colors">Casos de Éxito</a></li>
-                <li><a href="#" className="hover:text-sky-400 transition-colors">Marco Legal</a></li>
+                <li><a href="#about" className="hover:text-sky-400 transition-colors">About Us</a></li>
+                <li><Link href="/paraguay-info"><a className="hover:text-sky-400 transition-colors">Country Information</a></Link></li>
+                <li><a href="#" className="hover:text-sky-400 transition-colors">Success Stories</a></li>
+                <li><a href="#" className="hover:text-sky-400 transition-colors">Legal Framework</a></li>
               </ul>
             </div>
             
             <div>
-              <h4 className="text-white font-display uppercase tracking-widest mb-6 text-sm font-bold">Servicios</h4>
+              <h4 className="text-white font-display uppercase tracking-widest mb-6 text-sm font-bold">Services</h4>
               <ul className="space-y-4 font-light">
                 <li><Link href="/servicios"><a className="hover:text-sky-400 transition-colors">Soft Landing</a></Link></li>
-                <li><Link href="/maquila"><a className="hover:text-sky-400 transition-colors">Régimen de Maquila</a></Link></li>
-                <li><Link href="/servicios"><a className="hover:text-sky-400 transition-colors">Asesoría Legal & Banca</a></Link></li>
-                <li><Link href="/servicios"><a className="hover:text-sky-400 transition-colors">Gestión Back Office</a></Link></li>
+                <li><Link href="/maquila"><a className="hover:text-sky-400 transition-colors">Maquila Regime</a></Link></li>
+                <li><Link href="/servicios"><a className="hover:text-sky-400 transition-colors">Legal & Banking Advisory</a></Link></li>
+                <li><Link href="/servicios"><a className="hover:text-sky-400 transition-colors">Back Office Management</a></Link></li>
               </ul>
             </div>
 
             <div>
-              <h4 className="text-white font-display uppercase tracking-widest mb-6 text-sm font-bold">Contacto</h4>
+              <h4 className="text-white font-display uppercase tracking-widest mb-6 text-sm font-bold">Contact</h4>
               <ul className="space-y-4 font-light">
                 <li>Asunción, Paraguay</li>
-                <li>World Trade Center, Torre 2</li>
+                <li>World Trade Center, Tower 2</li>
                 <li><a href="mailto:info@paraguayhub.com" className="text-sky-400 hover:underline">info@paraguayhub.com</a></li>
               </ul>
             </div>

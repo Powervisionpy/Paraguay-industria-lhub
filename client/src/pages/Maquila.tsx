@@ -17,10 +17,10 @@ export default function Maquila() {
               animate={{ opacity: 1, y: 0 }}
             >
               <h1 className="text-4xl md:text-6xl font-display font-bold text-slate-900 mb-6 uppercase tracking-tight">
-                Maquila: Producción con <span className="text-sky-600">Tributo Único del 1%</span>
+                Maquila: Production with <span className="text-sky-600">1% Single Tax</span>
               </h1>
               <p className="text-xl text-slate-600 max-w-3xl mx-auto font-light leading-relaxed mb-12">
-                Sustituya el régimen general por el beneficio de exportación más potente del Mercosur. Convierta a Paraguay en su centro de producción global con costos operativos mínimos.
+                Substitute the general regime with the most powerful export benefit in Mercosur. Turn Paraguay into your global production center with minimal operating costs.
               </p>
             </motion.div>
           </div>
@@ -31,17 +31,17 @@ export default function Maquila() {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid lg:grid-cols-2 gap-16 items-center">
               <div>
-                <h2 className="text-sky-600 font-display text-lg uppercase tracking-widest mb-4">Eficiencia Fiscal</h2>
-                <h3 className="text-4xl font-display font-bold text-slate-900 mb-8 uppercase">El Poder del 1% vs 10%</h3>
+                <h2 className="text-sky-600 font-display text-lg uppercase tracking-widest mb-4">Fiscal Efficiency</h2>
+                <h3 className="text-4xl font-display font-bold text-slate-900 mb-8 uppercase">The Power of 1% vs 10%</h3>
                 <p className="text-slate-600 text-lg leading-relaxed mb-8 font-light">
-                  Bajo el Régimen de Maquila, la estructura impositiva estándar de Paraguay (que ya es la más baja de la región) se reduce a su mínima expresión para fomentar la exportación industrial.
+                  Under the Maquila Regime, Paraguay's standard tax structure (already the lowest in the region) is reduced to its minimum expression to encourage industrial export.
                 </p>
                 <div className="space-y-4">
                   {[
-                    "Impuesto único sobre el valor agregado en Paraguay",
-                    "Ideal para empresas con matriz en el exterior",
-                    "Certificación de origen Mercosur incluida",
-                    "Sin límites a la remesa de utilidades"
+                    "Single tax on the value added in Paraguay",
+                    "Ideal for companies with a parent company abroad",
+                    "Mercosur certificate of origin included",
+                    "No limits on profit remittances"
                   ].map((item, i) => (
                     <div key={i} className="flex items-center gap-3 text-slate-700">
                       <div className="w-5 h-5 rounded-full bg-sky-100 flex items-center justify-center">
@@ -57,31 +57,31 @@ export default function Maquila() {
                 <table className="w-full text-left text-white">
                   <thead>
                     <tr className="border-b border-white/10">
-                      <th className="py-4 font-display uppercase text-xs text-slate-400 tracking-wider">Concepto</th>
-                      <th className="py-4 font-display uppercase text-xs text-slate-400 tracking-wider">Régimen General</th>
+                      <th className="py-4 font-display uppercase text-xs text-slate-400 tracking-wider">Concept</th>
+                      <th className="py-4 font-display uppercase text-xs text-slate-400 tracking-wider">General Regime</th>
                       <th className="py-4 font-display uppercase text-xs text-sky-400 tracking-wider">Maquila</th>
                     </tr>
                   </thead>
                   <tbody className="font-light">
                     <tr className="border-b border-white/5">
-                      <td className="py-6 text-sm">Impuesto a la Renta (IRE)</td>
+                      <td className="py-6 text-sm">Income Tax (IRE)</td>
                       <td className="py-6 text-slate-300">10%</td>
                       <td className="py-6 text-sky-400 font-bold text-lg">1%</td>
                     </tr>
                     <tr className="border-b border-white/5">
-                      <td className="py-6 text-sm">Aranceles Importación MP</td>
-                      <td className="py-6 text-slate-300">Variables</td>
-                      <td className="py-6 text-white font-medium">0% (Suspensión)</td>
+                      <td className="py-6 text-sm">Raw Material Import Tariffs</td>
+                      <td className="py-6 text-slate-300">Variable</td>
+                      <td className="py-6 text-white font-medium">0% (Suspension)</td>
                     </tr>
                     <tr className="border-b border-white/5">
-                      <td className="py-6 text-sm">IVA s/ Importación</td>
+                      <td className="py-6 text-sm">VAT on Import</td>
                       <td className="py-6 text-slate-300">10%</td>
-                      <td className="py-6 text-white font-medium">Suspendido</td>
+                      <td className="py-6 text-white font-medium">Suspended</td>
                     </tr>
                     <tr>
-                      <td className="py-6 text-sm">Remesa de Utilidades</td>
+                      <td className="py-6 text-sm">Profit Remittance</td>
                       <td className="py-6 text-slate-300">8 - 15%</td>
-                      <td className="py-6 text-white font-medium">Exento</td>
+                      <td className="py-6 text-white font-medium">Exempt</td>
                     </tr>
                   </tbody>
                 </table>
@@ -93,23 +93,23 @@ export default function Maquila() {
         {/* Benefits Grid */}
         <section className="py-24 bg-slate-50">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 className="text-center text-3xl md:text-4xl font-display font-bold text-slate-900 mb-16 uppercase">Beneficios Estratégicos Integrales</h2>
+            <h2 className="text-center text-3xl md:text-4xl font-display font-bold text-slate-900 mb-16 uppercase">Comprehensive Strategic Benefits</h2>
             <div className="grid md:grid-cols-3 gap-8">
               {[
                 {
                   icon: Zap,
-                  title: "Suspensión de Impuestos",
-                  desc: "Importe maquinaria, insumos y materias primas con 0% de aranceles y suspensión total de IVA."
+                  title: "Tax Suspension",
+                  desc: "Import machinery, supplies, and raw materials with 0% tariffs and total VAT suspension."
                 },
                 {
                   icon: BarChart3,
-                  title: "Recupero de IVA",
-                  desc: "El IVA pagado en compras locales se devuelve mediante Créditos Fiscales para su uso en otros tributos."
+                  title: "VAT Recovery",
+                  desc: "VAT paid on local purchases is returned through Tax Credits for use in other taxes."
                 },
                 {
                   icon: Globe2,
-                  title: "Origen Mercosur",
-                  desc: "Acceda a los mercados de Brasil, Argentina y Uruguay con 0% de arancel cumpliendo reglas de origen."
+                  title: "Mercosur Origin",
+                  desc: "Access the markets of Brazil, Argentina, and Uruguay with 0% tariff by complying with origin rules."
                 }
               ].map((benefit, i) => (
                 <div key={i} className="bg-white p-10 border border-slate-100 hover:shadow-xl transition-all group">
@@ -127,13 +127,13 @@ export default function Maquila() {
         {/* CTA Section */}
         <section className="py-24 bg-sky-600 text-white text-center">
           <div className="max-w-3xl mx-auto px-4">
-            <h2 className="text-3xl md:text-5xl font-display font-bold mb-8 uppercase">¿Es su industria elegible?</h2>
+            <h2 className="text-3xl md:text-5xl font-display font-bold mb-8 uppercase">Is your industry eligible?</h2>
             <p className="text-xl text-sky-100 mb-12 font-light">
-              Realice nuestra evaluación técnica para determinar la factibilidad de su proyecto bajo el régimen de Maquila.
+              Conduct our technical assessment to determine the feasibility of your project under the Maquila regime.
             </p>
             <Link href="/#assessment">
               <a className="inline-flex items-center gap-3 bg-white text-sky-600 px-10 py-5 uppercase tracking-widest font-bold hover:bg-slate-100 transition-all">
-                Iniciar Evaluación de Factibilidad
+                Start Feasibility Assessment
                 <ArrowRight className="w-5 h-5" />
               </a>
             </Link>

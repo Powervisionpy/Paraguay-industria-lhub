@@ -6,43 +6,43 @@ import { Link } from "wouter";
 export default function Servicios() {
   const serviceCategories = [
     {
-      title: "1. Estrategia de Desembarco (Soft Landing)",
+      title: "1. Landing Strategy (Soft Landing)",
       icon: HeartHandshake,
-      description: "Analizamos tu negocio para que entres al mercado paraguayo con el pie derecho.",
+      description: "We analyze your business so you enter the Paraguayan market on the right foot.",
       items: [
-        { label: "Diagnóstico Industrial", detail: "Definimos si tu empresa encaja en Maquila o Régimen General." },
-        { label: "Business Plan Local", detail: "Proyecciones de costos, impuestos y logística." },
-        { label: "Ubicación Estratégica", detail: "Buscamos la nave industrial ideal (compra o alquiler)." }
+        { label: "Industrial Diagnosis", detail: "We define whether your company fits in Maquila or General Regime." },
+        { label: "Local Business Plan", detail: "Projections of costs, taxes, and logistics." },
+        { label: "Strategic Location", detail: "We look for the ideal industrial warehouse (purchase or rent)." }
       ]
     },
     {
-      title: "2. Régimen de Maquila y Beneficios Fiscales",
+      title: "2. Maquila Regime and Tax Benefits",
       icon: Zap,
-      description: "Maximizamos tu rentabilidad aprovechando los incentivos legales de Paraguay.",
+      description: "We maximize your profitability by taking advantage of Paraguay's legal incentives.",
       items: [
-        { label: "Gestión de Programa de Maquila", detail: "Aprobación completa ante el CNIME." },
-        { label: "Exoneraciones Ley 60/90", detail: "Cero aranceles para importar tu maquinaria." },
-        { label: "Contratos de Energía (ANDE)", detail: "Aseguramos potencia y tarifas preferenciales." }
+        { label: "Maquila Program Management", detail: "Full approval before CNIME." },
+        { label: "Law 60/90 Exemptions", detail: "Zero tariffs to import your machinery." },
+        { label: "Energy Contracts (ANDE)", detail: "We ensure power and preferential rates." }
       ]
     },
     {
-      title: "3. Legal, Residencia y Banca",
+      title: "3. Legal, Residency, and Banking",
       icon: Landmark,
-      description: "Hacemos que tu estancia y la de tus socios sea legal y operativa desde el día 1.",
+      description: "We make your stay and that of your partners legal and operational from day 1.",
       items: [
-        { label: "Residencia y Cédula Paraguaya", detail: "Gestión integral para socios y directivos." },
-        { label: "Apertura de Cuentas Bancarias", detail: "Armamos tu legajo de Compliance para bancos locales." },
-        { label: "Constitución de Sociedades", detail: "Tu empresa lista para facturar en tiempo récord." }
+        { label: "Residency and Paraguayan ID", detail: "Comprehensive management for partners and directors." },
+        { label: "Opening Bank Accounts", detail: "We assemble your Compliance file for local banks." },
+        { label: "Incorporation of Companies", detail: "Your company ready to invoice in record time." }
       ]
     },
     {
-      title: "4. Gestión Operativa (Back Office)",
+      title: "4. Back Office Management",
       icon: Briefcase,
-      description: "Tú produces, nosotros nos encargamos de la burocracia.",
+      description: "You produce, we handle the bureaucracy.",
       items: [
-        { label: "Contabilidad y Auditoría", detail: "Cumplimiento tributario bajo normas paraguayas." },
-        { label: "Gestión de RR.HH.", detail: "Contratos laborales y registro en IPS/MTESS." },
-        { label: "Comercio Exterior", detail: "Soporte en importaciones y exportaciones." }
+        { label: "Accounting and Auditing", detail: "Tax compliance under Paraguayan standards." },
+        { label: "HR Management", detail: "Labor contracts and registration in IPS/MTESS." },
+        { label: "Foreign Trade", detail: "Support in imports and exports." }
       ]
     }
   ];
@@ -59,12 +59,12 @@ export default function Servicios() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
             >
-              <h2 className="text-sky-500 font-display text-lg uppercase tracking-widest mb-4">Nuestros Servicios</h2>
+              <h2 className="text-sky-500 font-display text-lg uppercase tracking-widest mb-4">Our Services</h2>
               <h1 className="text-4xl md:text-6xl font-display font-bold mb-6 uppercase tracking-tight">
-                Soluciones <span className="text-sky-500">360°</span>
+                <span className="text-sky-500">360°</span> Solutions
               </h1>
               <p className="text-xl text-slate-400 max-w-3xl mx-auto font-light leading-relaxed">
-                Acompañamiento integral para inversores industriales. Desde el primer análisis de mercado hasta la gestión operativa diaria.
+                Comprehensive support for industrial investors. From the first market analysis to daily operational management.
               </p>
             </motion.div>
           </div>
@@ -117,22 +117,22 @@ export default function Servicios() {
               <div className="relative">
                 <div className="absolute -top-4 -left-4 w-24 h-24 bg-sky-600/20 rounded-full blur-2xl" />
                 <ShieldCheck className="w-16 h-16 text-sky-500 mb-8 relative z-10" />
-                <h3 className="text-4xl font-display font-bold mb-8 uppercase tracking-tight">Compromiso de Ejecución</h3>
+                <h3 className="text-4xl font-display font-bold mb-8 uppercase tracking-tight">Execution Commitment</h3>
                 <div className="space-y-6 text-slate-400 font-light leading-relaxed text-lg">
                   <p>
-                    No nos limitamos a entregar informes de consultoría. Operamos como su brazo ejecutor en Paraguay, gestionando la burocracia para que su equipo se enfoque en el núcleo de su negocio: la producción.
+                    We do not limit ourselves to delivering consulting reports. We operate as your executing arm in Paraguay, managing bureaucracy so your team focuses on the core of your business: production.
                   </p>
                   <p>
-                    Nuestra metodología "On-The-Ground" garantiza que cada hito regulatorio y operativo se cumpla en tiempo récord, minimizando el riesgo país y optimizando el ROI de su inversión.
+                    Our "On-The-Ground" methodology ensures that each regulatory and operational milestone is met in record time, minimizing country risk and optimizing your investment ROI.
                   </p>
                 </div>
               </div>
               <div className="grid grid-cols-2 gap-4">
                 {[
-                  { label: "Transparencia Total", icon: Zap },
-                  { label: "Cero Burocracia", icon: BarChart3 },
-                  { label: "Red Local Directa", icon: Globe2 },
-                  { label: "Soporte 24/7", icon: Users }
+                  { label: "Total Transparency", icon: Zap },
+                  { label: "Zero Bureaucracy", icon: BarChart3 },
+                  { label: "Direct Local Network", icon: Globe2 },
+                  { label: "24/7 Support", icon: Users }
                 ].map((stat, i) => (
                   <div key={i} className="p-8 bg-white/5 border border-white/10 hover:bg-white/10 transition-all text-center">
                     <stat.icon className="w-8 h-8 text-sky-500 mx-auto mb-4" />
@@ -147,13 +147,13 @@ export default function Servicios() {
         {/* Final CTA */}
         <section className="py-24 bg-sky-600 text-white text-center">
           <div className="max-w-3xl mx-auto px-4">
-            <h2 className="text-3xl md:text-5xl font-display font-bold mb-8 uppercase tracking-tight">¿Listos para desembarcar?</h2>
+            <h2 className="text-3xl md:text-5xl font-display font-bold mb-8 uppercase tracking-tight">Ready to land?</h2>
             <p className="text-xl text-sky-100 mb-12 font-light">
-              Agenda una sesión estratégica hoy mismo y recibe un análisis preliminar de factibilidad para tu industria.
+              Schedule a strategic session today and receive a preliminary feasibility analysis for your industry.
             </p>
             <Link href="/#assessment">
               <a className="inline-flex items-center gap-3 bg-white text-sky-600 px-10 py-5 uppercase tracking-widest font-bold hover:bg-slate-100 transition-all shadow-2xl shadow-sky-900/40">
-                Contactar con un Especialista
+                Contact a Specialist
                 <ArrowRight className="w-5 h-5" />
               </a>
             </Link>
@@ -163,4 +163,3 @@ export default function Servicios() {
     </div>
   );
 }
-

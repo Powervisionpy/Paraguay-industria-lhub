@@ -19,9 +19,9 @@ export function Navbar() {
 
   const navLinks = [
     { href: "/", label: "Home" },
-    { href: "/paraguay-info", label: "Información País" },
-    { href: "/maquila", label: "Régimen de Maquila" },
-    { href: "/servicios", label: "Servicios" },
+    { href: "/paraguay-info", label: "Country Information" },
+    { href: "/maquila", label: "Maquila Regime" },
+    { href: "/servicios", label: "Services" },
   ];
 
   const isHome = location === "/";
@@ -60,7 +60,7 @@ export function Navbar() {
             href="/#assessment" 
             className="bg-sky-600 hover:bg-sky-500 text-white px-6 py-2.5 text-xs uppercase tracking-widest transition-all font-bold shadow-lg shadow-sky-900/20"
           >
-            Evaluación de Factibilidad
+            Feasibility Assessment
           </a>
         </div>
 
@@ -97,7 +97,7 @@ export function Navbar() {
             onClick={() => setIsMobileMenuOpen(false)}
             className="bg-sky-600 text-white px-6 py-3 text-xs uppercase tracking-widest text-center font-bold"
           >
-            Evaluación de Factibilidad
+            Feasibility Assessment
           </a>
         </div>
       )}

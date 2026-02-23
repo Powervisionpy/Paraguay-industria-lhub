@@ -18,43 +18,43 @@ export default function ParaguayInfo() {
 
   const sections = [
     {
-      title: "Macroeconomía",
+      title: "Macroeconomics",
       icon: TrendingUp,
       content: [
-        "Grado de Inversión: Estabilidad macroeconómica certificada por agencias internacionales.",
-        "Sistema Tributario 10-10-10: 10% IVA, 10% Impuesto a la Renta Empresarial, 10% IRP.",
-        "Baja Inflación: Historial de estabilidad monetaria único en la región.",
-        "Disciplina Fiscal: Bajos niveles de deuda pública en relación al PIB."
+        "Investment Grade: Macroeconomic stability certified by international agencies.",
+        "10-10-10 Tax System: 10% VAT, 10% Corporate Income Tax, 10% Personal Income Tax.",
+        "Low Inflation: A history of monetary stability unique in the region.",
+        "Fiscal Discipline: Low levels of public debt relative to GDP."
       ]
     },
     {
-      title: "Geografía Estratégica",
+      title: "Strategic Geography",
       icon: Map,
       content: [
-        "Corazón de Sudamérica: Centro logístico entre los principales mercados del Mercosur.",
-        "Hidrovía Paraná-Paraguay: Acceso eficiente al Océano Atlántico para exportaciones masivas.",
-        "Conectividad Regional: Proximidad inmediata a los polos industriales de Brasil y Argentina.",
-        "Recursos Naturales: Abundancia de agua dulce y tierras fértiles para la industria agro-procesadora."
+        "Heart of South America: Logistics hub between the main Mercosur markets.",
+        "Paraná-Paraguay Waterway: Efficient access to the Atlantic Ocean for mass exports.",
+        "Regional Connectivity: Immediate proximity to the industrial poles of Brazil and Argentina.",
+        "Natural Resources: Abundance of fresh water and fertile land for the agro-processing industry."
       ]
     },
     {
-      title: "Demografía y Talento",
+      title: "Demographics and Talent",
       icon: Users,
       content: [
-        "Bono Demográfico: El 70% de la población tiene menos de 35 años.",
-        "Mano de Obra Entrenable: Alta capacidad de aprendizaje y adaptabilidad a procesos tecnológicos.",
-        "Costos Competitivos: Carga social y costos laborales más eficientes de la región.",
-        "Paz Social: Estabilidad en las relaciones laborales y marco legal pro-empleo."
+        "Demographic Bonus: 70% of the population is under 35 years old.",
+        "Trainable Workforce: High learning capacity and adaptability to technological processes.",
+        "Competitive Costs: Region's most efficient social security and labor costs.",
+        "Social Peace: Stability in labor relations and pro-employment legal framework."
       ]
     },
     {
-      title: "Incentivos Industriales",
+      title: "Industrial Incentives",
       icon: Lightbulb,
       content: [
-        "Régimen de Maquila: Impuesto único del 1% sobre el valor agregado.",
-        "Ley 60/90: Exenciones totales para la importación de bienes de capital.",
-        "Energía 100% Renovable: Acceso a la matriz energética más limpia del mundo.",
-        "Costos de Energía: Tarifas industriales entre $35-45/MWh."
+        "Maquila Regime: Single tax of 1% on the value added in Paraguay.",
+        "Law 60/90: Total exemptions for the import of capital goods.",
+        "100% Renewable Energy: Access to the cleanest energy matrix in the world.",
+        "Energy Costs: Industrial rates between $35-45/MWh."
       ]
     }
   ];
@@ -84,7 +84,7 @@ export default function ParaguayInfo() {
               transition={{ duration: 0.8 }}
             >
               <h1 className="text-4xl md:text-7xl font-display font-bold text-white mb-6 uppercase tracking-tighter">
-                La Plataforma Macroeconómica <br/><span className="text-sky-400">más Estable de la Región</span>
+                The most Stable <br/><span className="text-sky-400">Macroeconomic Platform in the Region</span>
               </h1>
               <div className="w-24 h-1 bg-sky-500 mx-auto" />
             </motion.div>
@@ -102,13 +102,13 @@ export default function ParaguayInfo() {
             <div className="col-span-2">
               <div className="flex items-center gap-3 text-sky-600 mb-4">
                 <Award className="w-8 h-8" />
-                <span className="font-display font-bold uppercase tracking-widest text-sm">Hito Histórico 2025</span>
+                <span className="font-display font-bold uppercase tracking-widest text-sm">Historic Milestone 2025</span>
               </div>
               <h2 className="text-3xl md:text-4xl font-display font-bold text-slate-900 mb-6 uppercase tracking-tight">
-                Paraguay alcanza el <span className="text-sky-600">Grado de Inversión</span>
+                Paraguay reaches <span className="text-sky-600">Investment Grade</span>
               </h2>
               <p className="text-lg text-slate-600 font-light leading-relaxed">
-                En diciembre de 2025, <span className="font-bold text-slate-900">Standard & Poor's (S&P) Global Ratings</span> elevó la calificación soberana de Paraguay a <span className="bg-sky-50 px-2 font-bold text-sky-700">'BBB-'</span> con perspectiva estable. Asimismo, <span className="font-bold text-slate-900">Moody’s</span> otorgó la calificación soberana de <span className="bg-slate-100 px-2 font-bold text-slate-900">“Baa3”</span>, consolidando la seguridad jurídica y estabilidad para el capital extranjero.
+                In December 2025, <span className="font-bold text-slate-900">Standard & Poor's (S&P) Global Ratings</span> raised Paraguay's sovereign rating to <span className="bg-sky-50 px-2 font-bold text-sky-700">'BBB-'</span> with a stable outlook. Likewise, <span className="font-bold text-slate-900">Moody’s</span> granted the sovereign rating of <span className="bg-slate-100 px-2 font-bold text-slate-900">“Baa3”</span>, consolidating legal certainty and stability for foreign capital.
               </p>
             </div>
             <div className="bg-slate-50 p-8 border border-slate-100 flex flex-col justify-center text-center space-y-4">
@@ -162,18 +162,18 @@ export default function ParaguayInfo() {
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
               >
-                <h3 className="text-3xl font-display font-bold text-slate-900 mb-6 uppercase">Energía Excedente y Limpia</h3>
+                <h3 className="text-3xl font-display font-bold text-slate-900 mb-6 uppercase">Surplus and Clean Energy</h3>
                 <p className="text-slate-600 leading-relaxed mb-8 font-light text-lg">
-                  Paraguay es el mayor exportador de energía hidroeléctrica per cápita del mundo. Con las represas de Itaipú y Yacyretá, garantizamos un suministro ininterrumpido y 100% renovable para operaciones industriales de gran escala.
+                  Paraguay is the world's largest exporter of hydroelectric energy per capita. With the Itaipú and Yacyretá dams, we guarantee an uninterrupted and 100% renewable supply for large-scale industrial operations.
                 </p>
                 <div className="grid grid-cols-2 gap-8">
                   <div className="p-6 bg-slate-50 border border-slate-100">
                     <p className="text-4xl font-display font-bold text-sky-600 mb-2">100%</p>
-                    <p className="text-sm uppercase tracking-widest text-slate-500 font-bold">Renovable</p>
+                    <p className="text-sm uppercase tracking-widest text-slate-500 font-bold">Renewable</p>
                   </div>
                   <div className="p-6 bg-slate-50 border border-slate-100">
                     <p className="text-4xl font-display font-bold text-sky-600 mb-2">-$45</p>
-                    <p className="text-sm uppercase tracking-widest text-slate-500 font-bold">por MWh</p>
+                    <p className="text-sm uppercase tracking-widest text-slate-500 font-bold">per MWh</p>
                   </div>
                 </div>
               </motion.div>
@@ -184,13 +184,13 @@ export default function ParaguayInfo() {
                 className="bg-slate-900 p-12 text-white relative overflow-hidden"
               >
                 <div className="relative z-10">
-                  <h3 className="text-3xl font-display font-bold mb-6 uppercase">Sistema 10-10-10</h3>
+                  <h3 className="text-3xl font-display font-bold mb-6 uppercase">10-10-10 System</h3>
                   <p className="text-slate-400 leading-relaxed mb-8 font-light">
-                    La base impositiva estándar más competitiva del continente: 10% IVA, 10% Impuesto a la Renta Empresarial y 10% Impuesto a la Renta Personal. Simplicidad que genera rentabilidad.
+                    The most competitive standard tax base on the continent: 10% VAT, 10% Corporate Income Tax, and 10% Personal Income Tax. Simplicity that generates profitability.
                   </p>
                   <Link href="/servicios">
                     <a className="inline-flex items-center gap-2 text-sky-400 hover:text-sky-300 transition-colors uppercase tracking-widest font-bold text-sm">
-                      Ver Servicios de Ejecución <ArrowRight className="w-4 h-4" />
+                      View Execution Services <ArrowRight className="w-4 h-4" />
                     </a>
                   </Link>
                 </div>
@@ -203,10 +203,10 @@ export default function ParaguayInfo() {
       {/* Final CTA */}
       <section className="bg-slate-950 py-24 text-white text-center">
         <div className="max-w-3xl mx-auto px-4">
-          <h2 className="text-3xl md:text-5xl font-display font-bold mb-8 uppercase tracking-tight">Escale su Producción</h2>
+          <h2 className="text-3xl md:text-5xl font-display font-bold mb-8 uppercase tracking-tight">Scale your Production</h2>
           <Link href="/#assessment">
             <a className="inline-block bg-sky-600 hover:bg-sky-500 text-white px-10 py-5 uppercase tracking-widest font-bold transition-all">
-              Evaluación de Factibilidad
+              Feasibility Assessment
             </a>
           </Link>
         </div>
@@ -214,4 +214,3 @@ export default function ParaguayInfo() {
     </div>
   );
 }
-
