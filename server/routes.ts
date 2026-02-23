@@ -18,7 +18,7 @@ export async function registerRoutes(
       // MOCK EMAIL SENDING
       console.log(`[EMAIL MOCK] Sending 'Project Assessment' email to ${lead.email} (${lead.name})`);
       console.log(`[EMAIL MOCK] Subject: Project Assessment: ${lead.companyName} - Paraguay Industrial Hub`);
-      console.log(`[EMAIL MOCK] Body: Estimado ${lead.name}, hemos recibido el perfil de inversión para ${lead.companyName}...`);
+      console.log(`[EMAIL MOCK] Body: Dear ${lead.name}, we have received the investment profile for ${lead.companyName}...`);
 
       res.status(201).json(lead);
     } catch (err) {

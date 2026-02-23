@@ -5,23 +5,23 @@ import { z } from "zod";
 
 export const leads = pgTable("leads", {
   id: serial("id").primaryKey(),
-  // 1. Información de Contacto
+  // 1. Contact Information
   name: text("name").notNull(),
   role: text("role").notNull(),
-  roleDetail: text("role_detail"), // Para "Otro (especificar)"
+  roleDetail: text("role_detail"), // For "Other (specify)"
   phone: text("phone").notNull(),
   email: text("email").notNull(),
 
-  // 2. Información de la Empresa
+  // 2. Company Information
   companyName: text("company_name").notNull(),
   headquartersCountry: text("headquarters_country").notNull(),
   website: text("website"),
   sector: text("sector").notNull(),
-  sectorDetail: text("sector_detail"), // Para "Otros (especificar)"
+  sectorDetail: text("sector_detail"), // For "Others (specify)"
   productDescription: text("product_description").notNull(),
 
-  // 3. Proyecto en Paraguay
-  knowsMaquila: text("knows_maquila").notNull(), // Sí, No, Nociones básicas
+  // 3. Project in Paraguay
+  knowsMaquila: text("knows_maquila").notNull(), // Yes, No, Basic notions
   investmentRange: text("investment_range").notNull(),
   timeline: text("timeline").notNull(),
   productionDestination: text("production_destination").notNull(),
