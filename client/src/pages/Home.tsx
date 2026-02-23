@@ -249,11 +249,11 @@ export default function Home() {
               viewport={{ once: true }}
               transition={{ duration: 0.8 }}
             >
-              <h2 className="text-sky-600 font-display text-6xl md:text-9xl uppercase tracking-[0.2em] mb-10 font-black drop-shadow-md leading-none">
+              <h2 className="text-sky-600 font-display text-[clamp(2.5rem,8vw,5rem)] md:text-[clamp(3.5rem,10vw,7rem)] uppercase tracking-[0.15em] mb-8 font-black drop-shadow-md leading-[1.1]">
                 Start Your <br className="hidden md:block" /> Journey
               </h2>
-              <div className="w-24 h-2 bg-sky-500 mx-auto mb-10" />
-              <p className="text-slate-700 text-xl md:text-3xl max-w-5xl mx-auto font-light leading-relaxed pt-10 border-t border-slate-200">
+              <div className="w-24 h-1.5 bg-sky-500 mx-auto mb-10 opacity-80" />
+              <p className="text-slate-700 text-lg md:text-xl max-w-3xl mx-auto font-light leading-relaxed pt-8 border-t border-slate-200/60">
                 Please complete this form so we can better understand your company and get in touch to advise you on industrial opportunities in Paraguay.
               </p>
             </motion.div>
