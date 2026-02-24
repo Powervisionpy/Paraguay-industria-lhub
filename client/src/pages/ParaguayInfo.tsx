@@ -20,6 +20,7 @@ export default function ParaguayInfo() {
     {
       title: "Macroeconomics",
       icon: TrendingUp,
+      color: "from-blue-500 to-cyan-500",
       content: [
         "Investment Grade: Macroeconomic stability certified by international agencies.",
         "10-10-10 Tax System: 10% VAT, 10% Corporate Income Tax, 10% Personal Income Tax.",
@@ -30,6 +31,7 @@ export default function ParaguayInfo() {
     {
       title: "Strategic Geography",
       icon: Map,
+      color: "from-emerald-500 to-teal-500",
       content: [
         "Heart of South America: Logistics hub between the main Mercosur markets.",
         "Paraná-Paraguay Waterway: Efficient access to the Atlantic Ocean for mass exports.",
@@ -40,6 +42,7 @@ export default function ParaguayInfo() {
     {
       title: "Demographics and Talent",
       icon: Users,
+      color: "from-orange-500 to-amber-500",
       content: [
         "Demographic Bonus: 70% of the population is under 35 years old.",
         "Trainable Workforce: High learning capacity and adaptability to technological processes.",
@@ -50,6 +53,7 @@ export default function ParaguayInfo() {
     {
       title: "Industrial Incentives",
       icon: Lightbulb,
+      color: "from-purple-500 to-indigo-500",
       content: [
         "Maquila Regime: Single tax of 1% on the value added in Paraguay.",
         "Law 60/90: Total exemptions for the import of capital goods.",
@@ -60,71 +64,85 @@ export default function ParaguayInfo() {
   ];
 
   return (
-    <div ref={containerRef} className="min-h-screen bg-white selection:bg-sky-200 selection:text-slate-900">
+    <div ref={containerRef} className="min-h-screen bg-slate-50/50 selection:bg-sky-200 selection:text-slate-900">
       <Navbar />
 
       <main className="relative">
-        {/* Minimalist Parallax Hero */}
-        <section className="relative h-[60vh] overflow-hidden flex items-center justify-center bg-slate-900">
+        {/* Modern Hero with Glassmorphism */}
+        <section className="relative h-[70vh] overflow-hidden flex items-center justify-center bg-slate-950">
           <motion.div 
             style={{ y: y1, opacity }}
             className="absolute inset-0 z-0"
           >
+            <div className="absolute inset-0 bg-gradient-to-b from-slate-950/40 via-slate-950/60 to-slate-950 z-10" />
             <img 
               src={paraguayNature} 
               alt="Paraguay Landscape" 
-              className="w-full h-full object-cover opacity-40 grayscale"
+              className="w-full h-full object-cover grayscale brightness-75 scale-110"
             />
           </motion.div>
           
-          <div className="relative z-10 text-center px-4">
+          <div className="relative z-20 text-center px-4 max-w-5xl mx-auto">
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8 }}
+              transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
             >
-              <h1 className="text-4xl md:text-7xl font-display font-bold text-white mb-6 uppercase tracking-tighter">
-                The most Stable <br/><span className="text-sky-400">Macroeconomic Platform in the Region</span>
+              <span className="inline-block px-4 py-1.5 mb-6 text-xs font-bold tracking-[0.3em] uppercase bg-sky-500/10 text-sky-400 border border-sky-500/20 backdrop-blur-md">
+                Economic Resilience
+              </span>
+              <h1 className="text-5xl md:text-8xl font-display font-black text-white mb-8 uppercase tracking-tighter leading-[0.9]">
+                Global <br/><span className="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 to-blue-500">Stability Hub</span>
               </h1>
-              <div className="w-24 h-1 bg-sky-500 mx-auto" />
+              <div className="w-20 h-1 bg-gradient-to-r from-sky-500 to-blue-600 mx-auto rounded-full shadow-lg shadow-sky-500/20" />
             </motion.div>
           </div>
         </section>
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-20 relative z-20 pb-24">
-          {/* Investment Grade Alert */}
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-24 relative z-30 pb-32">
+          {/* Investment Grade Card - Luxury Treatment */}
           <motion.div 
-            initial={{ opacity: 0, scale: 0.95 }}
-            whileInView={{ opacity: 1, scale: 1 }}
+            initial={{ opacity: 0, y: 40 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="bg-white p-8 md:p-12 shadow-2xl border border-slate-100 mb-20 grid md:grid-cols-3 gap-12 items-center"
+            className="bg-white rounded-2xl overflow-hidden shadow-[0_32px_64px_-16px_rgba(0,0,0,0.1)] border border-slate-100 mb-24"
           >
-            <div className="col-span-2">
-              <div className="flex items-center gap-3 text-sky-600 mb-4">
-                <Award className="w-8 h-8" />
-                <span className="font-display font-bold uppercase tracking-widest text-sm">Historic Milestone 2025</span>
+            <div className="grid lg:grid-cols-3 gap-0">
+              <div className="lg:col-span-2 p-8 md:p-16 border-r border-slate-50">
+                <div className="flex items-center gap-3 text-sky-600 mb-6">
+                  <div className="p-2 bg-sky-50 rounded-lg">
+                    <Award className="w-6 h-6" />
+                  </div>
+                  <span className="font-display font-bold uppercase tracking-[0.2em] text-[10px]">Historic Milestone 2025</span>
+                </div>
+                <h2 className="text-4xl md:text-5xl font-display font-black text-slate-900 mb-8 uppercase tracking-tight leading-tight">
+                  Paraguay reaches <br/><span className="text-sky-600">Investment Grade</span>
+                </h2>
+                <p className="text-xl text-slate-500 font-light leading-relaxed max-w-2xl">
+                  In December 2025, <span className="font-semibold text-slate-900 underline decoration-sky-500/30 decoration-4 underline-offset-4">Standard & Poor's (S&P)</span> raised Paraguay's sovereign rating to <span className="text-sky-700 font-bold">'BBB-'</span>. This confirms our position as a premier destination for secure, long-term industrial capital.
+                </p>
               </div>
-              <h2 className="text-3xl md:text-4xl font-display font-bold text-slate-900 mb-6 uppercase tracking-tight">
-                Paraguay reaches <span className="text-sky-600">Investment Grade</span>
-              </h2>
-              <p className="text-lg text-slate-600 font-light leading-relaxed">
-                In December 2025, <span className="font-bold text-slate-900">Standard & Poor's (S&P) Global Ratings</span> raised Paraguay's sovereign rating to <span className="bg-sky-50 px-2 font-bold text-sky-700">'BBB-'</span> with a stable outlook. Likewise, <span className="font-bold text-slate-900">Moody’s</span> granted the sovereign rating of <span className="bg-slate-100 px-2 font-bold text-slate-900">“Baa3”</span>, consolidating legal certainty and stability for foreign capital.
-              </p>
-            </div>
-            <div className="bg-slate-50 p-8 border border-slate-100 flex flex-col justify-center text-center space-y-4">
-              <div>
-                <p className="text-xs uppercase tracking-widest text-slate-400 mb-1">S&P Global</p>
-                <p className="text-4xl font-display font-bold text-sky-600 tracking-tighter">BBB-</p>
-                <p className="text-[10px] uppercase tracking-widest text-sky-600/60 font-bold">Stable Outlook</p>
-              </div>
-              <div className="pt-4 border-t border-slate-200">
-                <p className="text-xs uppercase tracking-widest text-slate-400 mb-1">Moody’s Ratings</p>
-                <p className="text-4xl font-display font-bold text-slate-900 tracking-tighter">Baa3</p>
+              <div className="bg-slate-50/50 p-12 flex flex-col justify-center space-y-10">
+                <div className="relative">
+                  <div className="absolute -left-4 top-0 w-1 h-full bg-sky-500/20" />
+                  <p className="text-[10px] uppercase tracking-widest text-slate-400 mb-2 font-bold">S&P Global Ratings</p>
+                  <p className="text-6xl font-display font-black text-sky-600 tracking-tighter">BBB-</p>
+                  <div className="flex items-center gap-2 mt-2">
+                    <div className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                    <p className="text-[10px] uppercase tracking-widest text-emerald-600 font-black">Stable Outlook</p>
+                  </div>
+                </div>
+                <div className="relative">
+                  <div className="absolute -left-4 top-0 w-1 h-full bg-slate-200" />
+                  <p className="text-[10px] uppercase tracking-widest text-slate-400 mb-2 font-bold">Moody’s Investors Service</p>
+                  <p className="text-6xl font-display font-black text-slate-900 tracking-tighter">Baa3</p>
+                  <p className="text-[10px] uppercase tracking-widest text-slate-400 font-bold mt-2">Investment Grade</p>
+                </div>
               </div>
             </div>
           </motion.div>
 
-          <div className="grid md:grid-cols-2 gap-8 mb-24">
+          <div className="grid md:grid-cols-2 gap-8 mb-32">
             {sections.map((section, idx) => (
               <motion.div
                 key={section.title}
@@ -132,21 +150,23 @@ export default function ParaguayInfo() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: idx * 0.1 }}
-                className="bg-white p-10 border border-slate-100 hover:border-sky-200 transition-all duration-300 shadow-sm"
+                className="group bg-white p-12 rounded-2xl border border-slate-100 hover:border-sky-200 transition-all duration-500 shadow-sm hover:shadow-xl hover:shadow-sky-500/5 relative overflow-hidden"
               >
-                <div className="flex items-center gap-4 mb-6">
-                  <div className="w-12 h-12 bg-slate-900 text-white flex items-center justify-center">
-                    <section.icon className="w-6 h-6" />
+                <div className={`absolute top-0 right-0 w-32 h-32 bg-gradient-to-br ${section.color} opacity-[0.03] -mr-16 -mt-16 rounded-full group-hover:scale-150 transition-transform duration-700`} />
+                
+                <div className="flex items-center gap-5 mb-8">
+                  <div className={`w-14 h-14 bg-gradient-to-br ${section.color} text-white rounded-xl flex items-center justify-center shadow-lg shadow-sky-500/20`}>
+                    <section.icon className="w-7 h-7" />
                   </div>
-                  <h2 className="text-2xl font-display font-bold text-slate-900 uppercase tracking-tight">
+                  <h2 className="text-2xl font-display font-black text-slate-900 uppercase tracking-tight">
                     {section.title}
                   </h2>
                 </div>
-                <ul className="space-y-4">
+                <ul className="space-y-5">
                   {section.content.map((item, i) => (
-                    <li key={i} className="flex gap-3 text-slate-600 leading-relaxed font-light">
-                      <div className="mt-1.5 w-1.5 h-1.5 bg-sky-500 flex-shrink-0" />
-                      {item}
+                    <li key={i} className="flex gap-4 text-slate-500 leading-relaxed font-light group-hover:text-slate-700 transition-colors">
+                      <div className={`mt-2 w-1.5 h-1.5 rounded-full bg-gradient-to-r ${section.color} flex-shrink-0 shadow-sm`} />
+                      <span className="text-[15px]">{item}</span>
                     </li>
                   ))}
                 </ul>
@@ -154,59 +174,85 @@ export default function ParaguayInfo() {
             ))}
           </div>
 
-          {/* Special Focus Section */}
-          <section className="py-24 border-t border-slate-100">
-            <div className="grid lg:grid-cols-2 gap-16 items-center">
-              <motion.div
-                initial={{ opacity: 0, x: -20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-              >
-                <h3 className="text-3xl font-display font-bold text-slate-900 mb-6 uppercase">Surplus and Clean Energy</h3>
-                <p className="text-slate-600 leading-relaxed mb-8 font-light text-lg">
-                  Paraguay is the world's largest exporter of hydroelectric energy per capita. With the Itaipú and Yacyretá dams, we guarantee an uninterrupted and 100% renewable supply for large-scale industrial operations.
-                </p>
-                <div className="grid grid-cols-2 gap-8">
-                  <div className="p-6 bg-slate-50 border border-slate-100">
-                    <p className="text-4xl font-display font-bold text-sky-600 mb-2">100%</p>
-                    <p className="text-sm uppercase tracking-widest text-slate-500 font-bold">Renewable</p>
+          {/* Clean Energy Section - High Contrast */}
+          <section className="relative py-32 rounded-[2rem] overflow-hidden bg-slate-900">
+            <div className="absolute top-0 right-0 w-full h-full opacity-10 pointer-events-none">
+              <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_30%,#38bdf8_0%,transparent_50%)]" />
+            </div>
+            
+            <div className="relative z-10 px-8 md:px-20">
+              <div className="grid lg:grid-cols-2 gap-20 items-center">
+                <motion.div
+                  initial={{ opacity: 0, x: -30 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true }}
+                >
+                  <div className="flex items-center gap-3 text-sky-400 mb-6">
+                    <Zap className="w-6 h-6" />
+                    <span className="font-display font-bold uppercase tracking-[0.2em] text-xs">Energy Matrix</span>
                   </div>
-                  <div className="p-6 bg-slate-50 border border-slate-100">
-                    <p className="text-4xl font-display font-bold text-sky-600 mb-2">-$45</p>
-                    <p className="text-sm uppercase tracking-widest text-slate-500 font-bold">per MWh</p>
-                  </div>
-                </div>
-              </motion.div>
-              <motion.div
-                initial={{ opacity: 0, x: 20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                className="bg-slate-900 p-12 text-white relative overflow-hidden"
-              >
-                <div className="relative z-10">
-                  <h3 className="text-3xl font-display font-bold mb-6 uppercase">10-10-10 System</h3>
-                  <p className="text-slate-400 leading-relaxed mb-8 font-light">
-                    The most competitive standard tax base on the continent: 10% VAT, 10% Corporate Income Tax, and 10% Personal Income Tax. Simplicity that generates profitability.
+                  <h3 className="text-4xl md:text-5xl font-display font-black text-white mb-8 uppercase leading-[1.1]">
+                    Surplus and <br/><span className="text-sky-400">100% Clean Energy</span>
+                  </h3>
+                  <p className="text-slate-400 leading-relaxed mb-10 font-light text-xl">
+                    Paraguay is the world's largest exporter of hydroelectric energy per capita. We guarantee an uninterrupted, 100% renewable supply for large-scale industrial operations at the most competitive rates globally.
                   </p>
-                  <Link href="/servicios">
-                    <a className="inline-flex items-center gap-2 text-sky-400 hover:text-sky-300 transition-colors uppercase tracking-widest font-bold text-sm">
-                      View Execution Services <ArrowRight className="w-4 h-4" />
-                    </a>
-                  </Link>
-                </div>
-              </motion.div>
+                  <div className="grid grid-cols-2 gap-6">
+                    <div className="p-8 bg-white/5 border border-white/10 rounded-2xl backdrop-blur-sm">
+                      <p className="text-5xl font-display font-black text-white mb-2">100%</p>
+                      <p className="text-[10px] uppercase tracking-widest text-sky-400 font-black">Renewable Origin</p>
+                    </div>
+                    <div className="p-8 bg-sky-500 border border-sky-400 rounded-2xl shadow-xl shadow-sky-500/20">
+                      <p className="text-5xl font-display font-black text-slate-950 mb-2">-$45</p>
+                      <p className="text-[10px] uppercase tracking-widest text-slate-900 font-black">per MWh / Industrial</p>
+                    </div>
+                  </div>
+                </motion.div>
+                
+                <motion.div
+                  initial={{ opacity: 0, scale: 0.9 }}
+                  whileInView={{ opacity: 1, scale: 1 }}
+                  viewport={{ once: true }}
+                  className="relative"
+                >
+                  <div className="bg-gradient-to-br from-slate-800 to-slate-900 p-12 rounded-3xl border border-white/5 shadow-2xl relative z-10">
+                    <div className="absolute -top-10 -right-10 w-40 h-40 bg-sky-500/10 blur-[80px]" />
+                    <h3 className="text-3xl font-display font-black text-white mb-8 uppercase tracking-tight">10-10-10 System</h3>
+                    <div className="space-y-6 mb-10">
+                      {[
+                        { label: "Value Added Tax", value: "10%" },
+                        { label: "Corporate Income Tax", value: "10%" },
+                        { label: "Personal Income Tax", value: "10%" }
+                      ].map((tax, i) => (
+                        <div key={i} className="flex justify-between items-center py-4 border-b border-white/5">
+                          <span className="text-slate-400 uppercase tracking-widest text-[10px] font-bold">{tax.label}</span>
+                          <span className="text-2xl font-display font-black text-sky-400">{tax.value}</span>
+                        </div>
+                      ))}
+                    </div>
+                    <Link href="/servicios">
+                      <a className="group flex items-center justify-center gap-3 bg-white text-slate-900 w-full py-5 rounded-xl uppercase tracking-widest font-black text-xs transition-all hover:bg-sky-500 hover:text-white">
+                        Explore Execution Services <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                      </a>
+                    </Link>
+                  </div>
+                </motion.div>
+              </div>
             </div>
           </section>
         </div>
       </main>
 
-      {/* Final CTA */}
-      <section className="bg-slate-950 py-24 text-white text-center">
-        <div className="max-w-3xl mx-auto px-4">
-          <h2 className="text-3xl md:text-5xl font-display font-bold mb-8 uppercase tracking-tight">Scale your Production</h2>
+      {/* Modern Final CTA */}
+      <section className="bg-white py-32 text-center border-t border-slate-100">
+        <div className="max-w-4xl mx-auto px-4">
+          <span className="inline-block text-sky-600 font-display font-bold uppercase tracking-[0.3em] text-xs mb-6">Ready to expand?</span>
+          <h2 className="text-5xl md:text-7xl font-display font-black text-slate-900 mb-10 uppercase tracking-tighter leading-none">
+            Scale your <br/>Industrial <span className="text-sky-600">Production</span>
+          </h2>
           <Link href="/#assessment">
-            <a className="inline-block bg-sky-600 hover:bg-sky-500 text-white px-10 py-5 uppercase tracking-widest font-bold transition-all">
-              Feasibility Assessment
+            <a className="inline-flex items-center gap-4 bg-slate-900 hover:bg-sky-600 text-white px-12 py-6 rounded-full uppercase tracking-[0.2em] font-black text-xs transition-all hover:scale-105 shadow-2xl shadow-slate-900/20 active:scale-95">
+              Get Feasibility Assessment <ArrowRight className="w-5 h-5" />
             </a>
           </Link>
         </div>
