@@ -108,7 +108,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
       {/* About Us Section */}
       <section id="about" className="py-24 bg-slate-50 border-y border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -249,7 +248,7 @@ export default function Home() {
               viewport={{ once: true }}
               transition={{ duration: 0.8 }}
             >
-              <h2 className="text-sky-600 font-display text-[clamp(2.5rem,8vw,5rem)] md:text-[clamp(3.5rem,10vw,7rem)] uppercase tracking-[0.15em] mb-8 font-black drop-shadow-md leading-[1.1]">
+              <h2 className="text-sky-600 font-display md:text-[clamp(3.5rem,10vw,7rem)] uppercase tracking-[0.15em] mb-8 font-black drop-shadow-md text-[55px]">
                 Start Your <br className="hidden md:block" /> Journey
               </h2>
               <div className="w-24 h-1.5 bg-sky-500 mx-auto mb-10 opacity-80" />
