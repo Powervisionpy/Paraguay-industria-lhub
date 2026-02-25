@@ -77,16 +77,19 @@ export default function Home() {
               {
                 icon: TrendingUp,
                 title: "Investment Grade",
+                color: "from-blue-500 to-cyan-500",
                 desc: "Stable macroeconomics with consistent growth and low inflation rates in the region."
               },
               {
                 icon: Battery,
                 title: "Clean Energy Surplus",
+                color: "from-sky-400 to-blue-600",
                 desc: "100% renewable hydroelectric power at one of the lowest industrial rates in the world."
               },
               {
                 icon: Users,
                 title: "Demographic Bonus",
+                color: "from-indigo-500 to-purple-600",
                 desc: "Young, trainable workforce with competitive labor costs and high adaptability."
               }
             ].map((item, i) => (
@@ -96,13 +99,14 @@ export default function Home() {
                 whileInView={{ y: 0, opacity: 1 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.2 }}
-                className="group p-8 border border-slate-100 hover:border-sky-100 hover:shadow-xl hover:shadow-sky-900/5 transition-all duration-300 bg-slate-50 hover:bg-white"
+                className="group p-10 rounded-[2.5rem] border border-slate-100 hover:border-sky-200 transition-all duration-500 bg-white hover:shadow-2xl hover:shadow-sky-500/5 relative overflow-hidden"
               >
-                <div className="w-14 h-14 bg-slate-900 text-white flex items-center justify-center mb-6 group-hover:bg-sky-600 transition-colors">
-                  <item.icon className="w-7 h-7" />
+                <div className={`absolute top-0 right-0 w-32 h-32 bg-gradient-to-br ${item.color} opacity-[0.02] rounded-full -mr-16 -mt-16 group-hover:scale-150 transition-transform duration-700`} />
+                <div className={`w-16 h-16 bg-gradient-to-br ${item.color} text-white rounded-2xl flex items-center justify-center mb-8 shadow-lg shadow-sky-500/20 group-hover:rotate-6 transition-all duration-500`}>
+                  <item.icon className="w-8 h-8" />
                 </div>
-                <h3 className="text-xl font-display uppercase font-semibold mb-4 text-slate-900">{item.title}</h3>
-                <p className="text-slate-600 leading-relaxed">{item.desc}</p>
+                <h3 className="text-2xl font-display font-black uppercase mb-4 text-slate-900 tracking-tight">{item.title}</h3>
+                <p className="text-slate-500 font-light leading-relaxed text-lg">{item.desc}</p>
               </motion.div>
             ))}
           </div>
