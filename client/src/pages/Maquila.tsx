@@ -1,142 +1,212 @@
-import { motion } from "framer-motion";
+import { motion, useScroll, useTransform } from "framer-motion";
 import { Navbar } from "@/components/Navbar";
-import { Check, ShieldCheck, Zap, BarChart3, Rocket, ArrowRight, Globe2 } from "lucide-react";
+import { Check, ShieldCheck, Zap, BarChart3, Rocket, ArrowRight, Globe2, Calculator, Percent, Factory } from "lucide-react";
 import { Link } from "wouter";
+import { useRef } from "react";
 
 export default function Maquila() {
+  const containerRef = useRef(null);
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ["start start", "end end"]
+  });
+
+  const heroY = useTransform(scrollYProgress, [0, 0.5], [0, -50]);
+  const heroOpacity = useTransform(scrollYProgress, [0, 0.3], [1, 0]);
+
   return (
-    <div className="min-h-screen bg-white">
+    <div ref={containerRef} className="min-h-screen bg-white selection:bg-sky-200 selection:text-slate-900">
       <Navbar />
       
-      <main className="pt-32">
-        {/* Hero Section */}
-        <section className="py-24 bg-slate-50 border-b border-slate-100">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-            >
-              <h1 className="text-4xl md:text-6xl font-display font-bold text-slate-900 mb-6 uppercase tracking-tight">
-                Maquila: Production with <span className="text-sky-600">1% Single Tax</span>
-              </h1>
-              <p className="text-xl text-slate-600 max-w-3xl mx-auto font-light leading-relaxed mb-12">
-                Substitute the general regime with the most powerful export benefit in Mercosur. Turn Paraguay into your global production center with minimal operating costs.
-              </p>
-            </motion.div>
+      <main className="relative">
+        {/* Cinematic Hero */}
+        <section className="relative h-[80vh] flex items-center justify-center bg-slate-950 overflow-hidden">
+          <div className="absolute inset-0 z-0">
+            <div className="absolute inset-0 bg-gradient-to-b from-slate-950/20 via-slate-950/80 to-slate-950 z-10" />
+            <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,#0ea5e920_0%,transparent_50%)]" />
+            <div className="absolute inset-0 opacity-20 bg-[url('https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?q=80&w=2070&auto=format&fit=crop')] bg-cover bg-center grayscale" />
           </div>
-        </section>
 
-        {/* Comparison Table Section */}
-        <section className="py-24">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid lg:grid-cols-2 gap-16 items-center">
-              <div>
-                <h2 className="text-sky-600 font-display text-lg uppercase tracking-widest mb-4">Fiscal Efficiency</h2>
-                <h3 className="text-4xl font-display font-bold text-slate-900 mb-8 uppercase">The Power of 1% vs 10%</h3>
-                <p className="text-slate-600 text-lg leading-relaxed mb-8 font-light">
-                  Under the Maquila Regime, Paraguay's standard tax structure (already the lowest in the region) is reduced to its minimum expression to encourage industrial export.
-                </p>
-                <div className="space-y-4">
-                  {[
-                    "Single tax on the value added in Paraguay",
-                    "Ideal for companies with a parent company abroad",
-                    "Mercosur certificate of origin included",
-                    "No limits on profit remittances"
-                  ].map((item, i) => (
-                    <div key={i} className="flex items-center gap-3 text-slate-700">
-                      <div className="w-5 h-5 rounded-full bg-sky-100 flex items-center justify-center">
-                        <Check className="w-3 h-3 text-sky-600" />
-                      </div>
-                      {item}
-                    </div>
-                  ))}
+          <motion.div
+            style={{ y: heroY, opacity: heroOpacity }}
+            className="relative z-20 text-center px-4 max-w-5xl mx-auto"
+          >
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
+            >
+              <span className="inline-block px-4 py-1.5 mb-8 text-[10px] font-black tracking-[0.4em] uppercase bg-sky-500/10 text-sky-400 border border-sky-500/20 backdrop-blur-md rounded-full">
+                Industrial Optimization
+              </span>
+              <h1 className="text-5xl md:text-8xl font-display font-black text-white mb-8 uppercase tracking-tighter leading-[0.9]">
+                Maquila <br/><span className="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 to-blue-500">1% Single Tax</span>
+              </h1>
+              <p className="text-xl md:text-2xl text-slate-400 max-w-3xl mx-auto font-light leading-relaxed mb-12">
+                Replace traditional complexity with the most powerful industrial incentive in Mercosur. Turn Paraguay into your global production engine.
+              </p>
+              <div className="flex flex-col sm:flex-row items-center justify-center gap-6">
+                <div className="flex items-center gap-3 px-6 py-3 bg-white/5 border border-white/10 rounded-xl backdrop-blur-sm">
+                  <Percent className="w-5 h-5 text-sky-400" />
+                  <span className="text-white font-display font-bold uppercase tracking-widest text-xs">1% Income Tax</span>
+                </div>
+                <div className="flex items-center gap-3 px-6 py-3 bg-white/5 border border-white/10 rounded-xl backdrop-blur-sm">
+                  <Factory className="w-5 h-5 text-sky-400" />
+                  <span className="text-white font-display font-bold uppercase tracking-widest text-xs">Duty Free Imports</span>
                 </div>
               </div>
+            </motion.div>
+          </motion.div>
+        </section>
 
-              <div className="bg-slate-900 p-8 md:p-12 shadow-2xl">
-                <table className="w-full text-left text-white">
-                  <thead>
-                    <tr className="border-b border-white/10">
-                      <th className="py-4 font-display uppercase text-xs text-slate-400 tracking-wider">Concept</th>
-                      <th className="py-4 font-display uppercase text-xs text-slate-400 tracking-wider">General Regime</th>
-                      <th className="py-4 font-display uppercase text-xs text-sky-400 tracking-wider">Maquila</th>
-                    </tr>
-                  </thead>
-                  <tbody className="font-light">
-                    <tr className="border-b border-white/5">
-                      <td className="py-6 text-sm">Income Tax (IRE)</td>
-                      <td className="py-6 text-slate-300">10%</td>
-                      <td className="py-6 text-sky-400 font-bold text-lg">1%</td>
-                    </tr>
-                    <tr className="border-b border-white/5">
-                      <td className="py-6 text-sm">Raw Material Import Tariffs</td>
-                      <td className="py-6 text-slate-300">Variable</td>
-                      <td className="py-6 text-white font-medium">0% (Suspension)</td>
-                    </tr>
-                    <tr className="border-b border-white/5">
-                      <td className="py-6 text-sm">VAT on Import</td>
-                      <td className="py-6 text-slate-300">10%</td>
-                      <td className="py-6 text-white font-medium">Suspended</td>
-                    </tr>
-                    <tr>
-                      <td className="py-6 text-sm">Profit Remittance</td>
-                      <td className="py-6 text-slate-300">8 - 15%</td>
-                      <td className="py-6 text-white font-medium">Exempt</td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
+        {/* Fiscal Efficiency - Dark Mode Aesthetics */}
+        <section className="py-32 bg-slate-950 text-white overflow-hidden">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="grid lg:grid-cols-2 gap-24 items-center">
+              <motion.div
+                initial={{ opacity: 0, x: -40 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+              >
+                <div className="p-3 bg-sky-500/10 border border-sky-500/20 rounded-2xl inline-block mb-6">
+                  <Calculator className="w-8 h-8 text-sky-400" />
+                </div>
+                <h2 className="text-sky-400 font-display text-sm uppercase tracking-[0.3em] mb-4 font-black">Unrivaled Profitability</h2>
+                <h3 className="text-4xl md:text-6xl font-display font-black mb-8 uppercase tracking-tighter leading-tight">
+                  The Power <br/>of 1% vs 10%
+                </h3>
+                <p className="text-slate-400 text-xl leading-relaxed mb-12 font-light">
+                  The Maquila Regime reduces Paraguay's already competitive tax structure to its absolute minimum. This isn't just a benefit; it's a strategic weapon for global exporters.
+                </p>
+                <div className="space-y-6">
+                  {[
+                    "Single 1% tax on added value",
+                    "Infinite raw material import suspension",
+                    "Full Mercosur certificate of origin",
+                    "Exemption from dividend remittance taxes"
+                  ].map((item, i) => (
+                    <motion.div 
+                      key={i} 
+                      initial={{ opacity: 0, x: -20 }}
+                      whileInView={{ opacity: 1, x: 0 }}
+                      transition={{ delay: i * 0.1 }}
+                      className="flex items-center gap-4 group"
+                    >
+                      <div className="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center group-hover:bg-sky-500 transition-colors duration-500">
+                        <Check className="w-5 h-5 text-sky-400 group-hover:text-white" />
+                      </div>
+                      <span className="text-slate-300 font-light text-lg">{item}</span>
+                    </motion.div>
+                  ))}
+                </div>
+              </motion.div>
+
+              <motion.div
+                initial={{ opacity: 0, scale: 0.9 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                viewport={{ once: true }}
+                className="relative group"
+              >
+                <div className="absolute inset-0 bg-sky-500/20 blur-[120px] rounded-full opacity-30 group-hover:opacity-50 transition-opacity" />
+                <div className="bg-slate-900/50 backdrop-blur-xl border border-white/10 p-8 md:p-16 rounded-[2.5rem] shadow-[0_40px_80px_-20px_rgba(0,0,0,0.5)] relative z-10">
+                  <div className="flex items-center justify-between mb-12">
+                    <h4 className="text-white font-display font-black uppercase tracking-widest text-sm">Fiscal Comparison</h4>
+                    <div className="px-3 py-1 bg-sky-500 rounded-full text-[10px] font-black uppercase text-slate-950">Active Benefit</div>
+                  </div>
+                  <div className="space-y-8">
+                    {[
+                      { label: "Income Tax (IRE)", general: "10%", maquila: "1%", highlight: true },
+                      { label: "Raw Material Import", general: "Variable", maquila: "0%", highlight: false },
+                      { label: "VAT on Imports", general: "10%", maquila: "Suspended", highlight: false },
+                      { label: "Profit Remittance", general: "8-15%", maquila: "Exempt", highlight: true }
+                    ].map((row, i) => (
+                      <div key={i} className="flex items-center justify-between py-6 border-b border-white/5 group/row">
+                        <div>
+                          <p className="text-slate-400 text-[10px] uppercase tracking-widest font-black mb-1">{row.label}</p>
+                          <p className="text-slate-500 text-sm font-light">General: {row.general}</p>
+                        </div>
+                        <div className="text-right">
+                          <p className={`text-2xl font-display font-black ${row.highlight ? 'text-sky-400' : 'text-white'}`}>
+                            {row.maquila}
+                          </p>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </motion.div>
             </div>
           </div>
         </section>
 
-        {/* Benefits Grid */}
-        <section className="py-24 bg-slate-50">
+        {/* Benefits Grid - Clean & Minimalist */}
+        <section className="py-32 bg-white">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 className="text-center text-3xl md:text-4xl font-display font-bold text-slate-900 mb-16 uppercase">Comprehensive Strategic Benefits</h2>
-            <div className="grid md:grid-cols-3 gap-8">
+            <div className="text-center mb-24">
+              <span className="text-sky-600 font-display font-bold uppercase tracking-[0.3em] text-xs mb-4 inline-block">Strategic Edge</span>
+              <h2 className="text-4xl md:text-6xl font-display font-black text-slate-900 uppercase tracking-tighter">Competitive <span className="text-sky-600">Dynamics</span></h2>
+            </div>
+            <div className="grid md:grid-cols-3 gap-12">
               {[
                 {
                   icon: Zap,
                   title: "Tax Suspension",
-                  desc: "Import machinery, supplies, and raw materials with 0% tariffs and total VAT suspension."
+                  desc: "Import machinery, capital goods, and raw materials with absolute 0% tariffs and perpetual VAT suspension."
                 },
                 {
                   icon: BarChart3,
                   title: "VAT Recovery",
-                  desc: "VAT paid on local purchases is returned through Tax Credits for use in other taxes."
+                  desc: "Local purchase VAT is fully converted into Tax Credits, injecting liquidity back into your operational cash flow."
                 },
                 {
                   icon: Globe2,
                   title: "Mercosur Origin",
-                  desc: "Access the markets of Brazil, Argentina, and Uruguay with 0% tariff by complying with origin rules."
+                  desc: "Bypass regional barriers. Access Brazil and Argentina with 0% tariff by leveraging Paraguayan certificate of origin."
                 }
               ].map((benefit, i) => (
-                <div key={i} className="bg-white p-10 border border-slate-100 hover:shadow-xl transition-all group">
-                  <div className="w-12 h-12 bg-sky-600 text-white flex items-center justify-center mb-6">
-                    <benefit.icon className="w-6 h-6" />
+                <motion.div 
+                  key={i} 
+                  initial={{ opacity: 0, y: 30 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: i * 0.1 }}
+                  className="group bg-slate-50 p-12 rounded-3xl border border-slate-100 hover:border-sky-200 hover:bg-white hover:shadow-[0_20px_40px_-15px_rgba(14,165,233,0.1)] transition-all duration-500"
+                >
+                  <div className="w-16 h-16 bg-white shadow-sm border border-slate-100 rounded-2xl flex items-center justify-center mb-10 group-hover:scale-110 group-hover:bg-sky-600 group-hover:text-white transition-all duration-500">
+                    <benefit.icon className="w-8 h-8 text-sky-600 group-hover:text-white transition-colors" />
                   </div>
-                  <h4 className="text-xl font-display font-bold text-slate-900 mb-4 uppercase">{benefit.title}</h4>
-                  <p className="text-slate-600 leading-relaxed font-light">{benefit.desc}</p>
-                </div>
+                  <h4 className="text-2xl font-display font-black text-slate-900 mb-6 uppercase tracking-tight">{benefit.title}</h4>
+                  <p className="text-slate-500 leading-relaxed font-light text-lg">{benefit.desc}</p>
+                </motion.div>
               ))}
             </div>
           </div>
         </section>
 
-        {/* CTA Section */}
-        <section className="py-24 bg-sky-600 text-white text-center">
-          <div className="max-w-3xl mx-auto px-4">
-            <h2 className="text-3xl md:text-5xl font-display font-bold mb-8 uppercase">Is your industry eligible?</h2>
-            <p className="text-xl text-sky-100 mb-12 font-light">
-              Conduct our technical assessment to determine the feasibility of your project under the Maquila regime.
-            </p>
-            <Link href="/#assessment">
-              <a className="inline-flex items-center gap-3 bg-white text-sky-600 px-10 py-5 uppercase tracking-widest font-bold hover:bg-slate-100 transition-all">
-                Start Feasibility Assessment
-                <ArrowRight className="w-5 h-5" />
-              </a>
-            </Link>
+        {/* High-Impact CTA */}
+        <section className="py-40 bg-slate-900 relative overflow-hidden">
+          <div className="absolute inset-0 z-0 opacity-20 bg-[url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=2070&auto=format&fit=crop')] bg-cover bg-fixed grayscale" />
+          <div className="absolute inset-0 bg-sky-900/60 mix-blend-multiply z-10" />
+          
+          <div className="relative z-20 max-w-4xl mx-auto px-4 text-center">
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true }}
+            >
+              <h2 className="text-4xl md:text-7xl font-display font-black text-white mb-8 uppercase tracking-tighter leading-none">
+                Is your industry <br/><span className="text-sky-400">ready to lead?</span>
+              </h2>
+              <p className="text-xl md:text-2xl text-sky-100 mb-16 font-light max-w-2xl mx-auto leading-relaxed">
+                Determine your technical eligibility and financial feasibility under the Maquila regime in minutes.
+              </p>
+              <Link href="/#assessment">
+                <a className="inline-flex items-center gap-6 bg-white hover:bg-sky-500 text-slate-950 hover:text-white px-12 py-7 rounded-full uppercase tracking-[0.2em] font-black text-sm transition-all hover:scale-105 active:scale-95 shadow-2xl">
+                  Start Technical Assessment
+                  <ArrowRight className="w-6 h-6" />
+                </a>
+              </Link>
+            </motion.div>
           </div>
         </section>
       </main>
