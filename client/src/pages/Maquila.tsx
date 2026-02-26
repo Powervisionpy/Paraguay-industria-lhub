@@ -200,11 +200,9 @@ export default function Maquila() {
               <p className="text-xl md:text-2xl text-sky-100 mb-16 font-light max-w-2xl mx-auto leading-relaxed">
                 Determine your technical eligibility and financial feasibility under the Maquila regime in minutes.
               </p>
-              <Link href="/#assessment">
-                <a className="inline-flex items-center gap-6 bg-white hover:bg-sky-500 text-slate-950 hover:text-white px-12 py-7 rounded-full uppercase tracking-[0.2em] font-black text-sm transition-all hover:scale-105 active:scale-95 shadow-2xl">
-                  Start Technical Assessment
-                  <ArrowRight className="w-6 h-6" />
-                </a>
+              <Link href="/#assessment" className="inline-flex items-center gap-6 bg-white hover:bg-sky-500 text-slate-950 hover:text-white px-12 py-7 rounded-full uppercase tracking-[0.2em] font-black text-sm transition-all hover:scale-105 active:scale-95 shadow-2xl cursor-pointer">
+                Start Technical Assessment
+                <ArrowRight className="w-6 h-6" />
               </Link>
             </motion.div>
           </div>

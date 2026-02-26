@@ -230,10 +230,8 @@ export default function ParaguayInfo() {
                         </div>
                       ))}
                     </div>
-                    <Link href="/servicios">
-                      <a className="group flex items-center justify-center gap-3 bg-white text-slate-900 w-full py-5 rounded-xl uppercase tracking-widest font-black text-xs transition-all hover:bg-sky-500 hover:text-white">
-                        Explore Execution Services <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                      </a>
+                    <Link href="/servicios" className="group flex items-center justify-center gap-3 bg-white text-slate-900 w-full py-5 rounded-xl uppercase tracking-widest font-black text-xs transition-all hover:bg-sky-500 hover:text-white cursor-pointer">
+                      Explore Execution Services <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                     </Link>
                   </div>
                 </motion.div>
@@ -250,10 +248,8 @@ export default function ParaguayInfo() {
           <h2 className="text-5xl md:text-7xl font-display font-black text-slate-900 mb-10 uppercase tracking-tighter leading-none">
             Scale your <br/>Industrial <span className="text-sky-600">Production</span>
           </h2>
-          <Link href="/#assessment">
-            <a className="inline-flex items-center gap-4 bg-slate-900 hover:bg-sky-600 text-white px-12 py-6 rounded-full uppercase tracking-[0.2em] font-black text-xs transition-all hover:scale-105 shadow-2xl shadow-slate-900/20 active:scale-95">
-              Get Feasibility Assessment <ArrowRight className="w-5 h-5" />
-            </a>
+          <Link href="/#assessment" className="inline-flex items-center gap-4 bg-slate-900 hover:bg-sky-600 text-white px-12 py-6 rounded-full uppercase tracking-[0.2em] font-black text-xs transition-all hover:scale-105 shadow-2xl shadow-slate-900/20 active:scale-95 cursor-pointer">
+            Get Feasibility Assessment <ArrowRight className="w-5 h-5" />
           </Link>
         </div>
       </section>

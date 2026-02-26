@@ -288,7 +288,7 @@ export default function Home() {
               <h4 className="text-white font-display uppercase tracking-widest mb-6 text-sm font-bold">Knowledge</h4>
               <ul className="space-y-4 font-light">
                 <li><a href="#about" className="hover:text-sky-400 transition-colors">About Us</a></li>
-                <li><Link href="/paraguay-info"><a className="hover:text-sky-400 transition-colors">Country Information</a></Link></li>
+                <li><Link href="/paraguay-info" className="hover:text-sky-400 transition-colors cursor-pointer">Country Information</Link></li>
                 <li><a href="#" className="hover:text-sky-400 transition-colors">Success Stories</a></li>
                 <li><a href="#" className="hover:text-sky-400 transition-colors">Legal Framework</a></li>
               </ul>
@@ -297,10 +297,10 @@ export default function Home() {
             <div>
               <h4 className="text-white font-display uppercase tracking-widest mb-6 text-sm font-bold">Services</h4>
               <ul className="space-y-4 font-light">
-                <li><Link href="/servicios"><a className="hover:text-sky-400 transition-colors">Soft Landing</a></Link></li>
-                <li><Link href="/maquila"><a className="hover:text-sky-400 transition-colors">Maquila Regime</a></Link></li>
-                <li><Link href="/servicios"><a className="hover:text-sky-400 transition-colors">Legal & Banking Advisory</a></Link></li>
-                <li><Link href="/servicios"><a className="hover:text-sky-400 transition-colors">Back Office Management</a></Link></li>
+                <li><Link href="/servicios" className="hover:text-sky-400 transition-colors cursor-pointer">Soft Landing</Link></li>
+                <li><Link href="/maquila" className="hover:text-sky-400 transition-colors cursor-pointer">Maquila Regime</Link></li>
+                <li><Link href="/servicios" className="hover:text-sky-400 transition-colors cursor-pointer">Legal & Banking Advisory</Link></li>
+                <li><Link href="/servicios" className="hover:text-sky-400 transition-colors cursor-pointer">Back Office Management</Link></li>
               </ul>
             </div>
 

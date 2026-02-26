@@ -208,11 +208,9 @@ export default function Servicios() {
             <p className="text-xl md:text-2xl text-slate-500 mb-16 font-light max-w-2xl mx-auto">
               Schedule a strategic briefing to receive an initial industrial feasibility report.
             </p>
-            <Link href="/#assessment">
-              <a className="inline-flex items-center gap-6 bg-slate-900 hover:bg-sky-600 text-white px-16 py-8 rounded-full uppercase tracking-[0.2em] font-black text-sm transition-all hover:scale-105 active:scale-95 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.3)]">
-                Connect with a Specialist
-                <ArrowRight className="w-6 h-6" />
-              </a>
+            <Link href="/#assessment" className="inline-flex items-center gap-6 bg-slate-900 hover:bg-sky-600 text-white px-16 py-8 rounded-full uppercase tracking-[0.2em] font-black text-sm transition-all hover:scale-105 active:scale-95 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.3)] cursor-pointer">
+              Connect with a Specialist
+              <ArrowRight className="w-6 h-6" />
             </Link>
           </div>
         </section>
