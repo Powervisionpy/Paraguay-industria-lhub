@@ -34,26 +34,26 @@ export function Navbar() {
     >
       <div className="max-w-7xl mx-auto flex justify-between items-center">
         <Link href="/">
-          <a className="flex items-center gap-2">
+          <div className="flex items-center gap-2 cursor-pointer">
             <img 
               src={logo} 
               alt="Paraguay Industrial Hub" 
               className={`transition-all duration-300 ${isScrolled || !isHome ? "h-12" : "h-16"} w-auto object-contain`} 
             />
-          </a>
+          </div>
         </Link>
 
         {/* Desktop Navigation */}
         <div className="hidden md:flex items-center gap-8">
           {navLinks.map((link) => (
             <Link key={link.href} href={link.href}>
-              <a className={`text-xs uppercase tracking-[0.2em] font-medium transition-colors border-b-2 pb-1 ${
+              <div className={`text-xs uppercase tracking-[0.2em] font-medium transition-colors border-b-2 pb-1 cursor-pointer ${
                 location === link.href 
                   ? "border-sky-600 text-sky-600" 
                   : `border-transparent hover:border-sky-500 ${isScrolled || !isHome ? "text-slate-600 hover:text-slate-900" : "text-white/80 hover:text-white"}`
               }`}>
                 {link.label}
-              </a>
+              </div>
             </Link>
           ))}
           <a 
@@ -82,14 +82,14 @@ export function Navbar() {
         <div className="md:hidden absolute top-full left-0 w-full bg-white border-b border-slate-200 p-6 flex flex-col gap-4 animate-in slide-in-from-top duration-300">
           {navLinks.map((link) => (
             <Link key={link.href} href={link.href}>
-              <a 
+              <div 
                 onClick={() => setIsMobileMenuOpen(false)}
-                className={`text-sm uppercase tracking-widest font-bold ${
+                className={`text-sm uppercase tracking-widest font-bold cursor-pointer ${
                   location === link.href ? "text-sky-600" : "text-slate-600"
                 }`}
               >
                 {link.label}
-              </a>
+              </div>
             </Link>
           ))}
           <a 
