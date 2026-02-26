@@ -60,7 +60,7 @@ export function Navbar() {
             href="/#assessment" 
             className="bg-sky-600 hover:bg-sky-500 text-white px-6 py-2.5 text-xs uppercase tracking-widest transition-all font-bold shadow-lg shadow-sky-900/20"
           >
-            Feasibility Assessment
+            Get in Touch
           </a>
         </div>
 
@@ -97,7 +97,7 @@ export function Navbar() {
             onClick={() => setIsMobileMenuOpen(false)}
             className="bg-sky-600 text-white px-6 py-3 text-xs uppercase tracking-widest text-center font-bold"
           >
-            Feasibility Assessment
+            Get in Touch
           </a>
         </div>
       )}

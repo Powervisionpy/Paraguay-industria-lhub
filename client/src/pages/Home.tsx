@@ -62,7 +62,7 @@ export default function Home() {
             
             <a href="#assessment" className="inline-block group">
               <div className="bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/30 text-white px-8 py-4 uppercase tracking-widest font-medium transition-all duration-300 flex items-center gap-3">
-                Begin Feasibility Assessment
+                Get in Touch
                 <ArrowDown className="w-5 h-5 group-hover:translate-y-1 transition-transform" />
               </div>
             </a>
