@@ -1,6 +1,6 @@
 import { motion, useScroll, useTransform } from "framer-motion";
 import { SmartQuiz } from "@/components/SmartQuiz";
-import { ArrowDown, Battery, TrendingUp, Users, Check, Globe2, Info } from "lucide-react";
+import { ArrowDown, Battery, TrendingUp, Users, Check, Globe2, Info, Zap, Target, ShieldCheck, ArrowRight } from "lucide-react";
 import { useRef } from "react";
 import { Link } from "wouter";
 import logo from "@assets/Paraguay_Industrial_Hub__2_-removebg-preview_1771421469726.png";
@@ -112,67 +112,121 @@ export default function Home() {
           </div>
         </div>
       </section>
-      {/* About Us Section */}
-      <section id="about" className="py-24 bg-slate-50 border-y border-slate-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid lg:grid-cols-2 gap-16">
+      {/* About Us Section - Redesigned for High-End UX/UI */}
+      <section id="about" className="py-32 bg-white relative overflow-hidden">
+        {/* Subtle background decoration */}
+        <div className="absolute top-0 left-0 w-full h-full pointer-events-none opacity-[0.03]">
+          <div className="absolute top-1/4 -left-20 w-96 h-96 bg-sky-500 rounded-full blur-[100px]" />
+          <div className="absolute bottom-1/4 -right-20 w-96 h-96 bg-blue-600 rounded-full blur-[100px]" />
+        </div>
+
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          <div className="grid lg:grid-cols-12 gap-16 items-start">
+            {/* Left Column: Narrative & Identity */}
             <motion.div
-              initial={{ opacity: 0, x: -20 }}
+              initial={{ opacity: 0, x: -30 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
+              transition={{ duration: 0.8 }}
+              className="lg:col-span-7"
             >
-              <h2 className="text-sky-600 font-display text-lg uppercase tracking-widest mb-4">About Us</h2>
-              <h3 className="text-4xl md:text-5xl font-display font-bold text-slate-900 mb-8 uppercase leading-tight">
-                Your On the Ground Strategic Partner
-              </h3>
+              <div className="inline-flex items-center gap-3 px-4 py-2 rounded-full bg-sky-50 border border-sky-100 text-sky-600 text-[10px] font-black uppercase tracking-[0.3em] mb-8">
+                <Globe2 className="w-4 h-4" /> Strategic Partner
+              </div>
               
-              <div className="space-y-8 text-slate-600">
-                <div>
-                  <h4 className="text-slate-900 font-display uppercase font-bold mb-4 tracking-tight">Who We Are</h4>
-                  <p className="text-lg font-light leading-relaxed">
-                    We are a high performance team of multi-disciplinary professionals driven by a single mission: to make Paraguay the most profitable chapter of your industrial history. Combining youthful energy with deep local expertise, we operate as a strategic engine that bridges the gap between global industrial standards and Paraguayan opportunities. We don’t just deliver reports; we deliver operational realities.
-                  </p>
-                </div>
+              <h2 className="text-5xl md:text-7xl font-display font-black text-slate-900 mb-10 uppercase tracking-tighter leading-[0.9]">
+                Your On-the-Ground <br/>
+                <span className="text-sky-600">Strategic Partner</span>
+              </h2>
 
-                <div className="grid sm:grid-cols-1 gap-6">
-                  {[
-                    { title: "Agility & Precision", desc: "In a rapidly shifting global market, we move at the speed of your business, eliminating the friction of traditional bureaucracy." },
-                    { title: "End to End Commitment", desc: "From the first feasibility study to the day your plant starts production, we are your eyes and ears on the ground." },
-                    { title: "Result Oriented", desc: "We measure our success by your ROI. Our job isn't finished until your operation is the most competitive in your global network." }
-                  ].map((approach, i) => (
-                    <div key={i} className="pl-6 border-l-2 border-sky-500">
-                      <h5 className="text-slate-900 font-display uppercase font-bold mb-2 text-sm">{approach.title}</h5>
-                      <p className="text-slate-600 text-sm leading-relaxed">{approach.desc}</p>
-                    </div>
-                  ))}
-                </div>
+              <div className="space-y-8 pr-8">
+                <p className="text-2xl font-light leading-relaxed text-slate-600">
+                  We are a high-performance team of multi-disciplinary professionals driven by a single mission: <span className="text-slate-900 font-medium">to make Paraguay the most profitable chapter of your industrial history.</span>
+                </p>
+                <p className="text-lg font-light leading-relaxed text-slate-500">
+                  Combining youthful energy with deep local expertise, we operate as a strategic engine that bridges the gap between global industrial standards and Paraguayan opportunities. We don’t just deliver reports; we deliver operational realities.
+                </p>
+              </div>
+
+              <div className="mt-16 grid sm:grid-cols-3 gap-8">
+                {[
+                  { title: "Agility", icon: Zap, color: "text-amber-500", desc: "Moving at the speed of global markets." },
+                  { title: "Precision", icon: Target, color: "text-sky-500", desc: "Eliminating friction and bureaucracy." },
+                  { title: "Commitment", icon: ShieldCheck, color: "text-emerald-500", desc: "End-to-end operational execution." }
+                ].map((stat, i) => (
+                  <div key={i} className="group">
+                    <stat.icon className={`w-8 h-8 ${stat.color} mb-4 group-hover:scale-110 transition-transform`} />
+                    <h4 className="text-xs font-black uppercase tracking-widest text-slate-900 mb-2">{stat.title}</h4>
+                    <p className="text-xs text-slate-400 leading-relaxed font-light">{stat.desc}</p>
+                  </div>
+                ))}
               </div>
             </motion.div>
 
+            {/* Right Column: Value Proposition & Social Proof */}
             <motion.div
-              initial={{ opacity: 0, x: 20 }}
-              whileInView={{ opacity: 1, x: 0 }}
+              initial={{ opacity: 0, y: 40 }}
+              whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="bg-white p-10 shadow-2xl shadow-slate-200 border border-slate-100"
+              transition={{ duration: 0.8, delay: 0.2 }}
+              className="lg:col-span-5 space-y-8"
             >
-              <h4 className="text-slate-900 font-display uppercase font-bold mb-6 tracking-tight">Why Choose Paraguay Industrial Hub?</h4>
-              <div className="space-y-6 text-slate-600 leading-relaxed font-light">
-                <p>
-                  Unlike large, rigid consulting firms, we offer radical transparency and direct execution. You won't be talking to a junior analyst, you’ll be working directly with the strategists who navigate the ministries, secure the sites, and hire your future workforce.
-                </p>
-                <p>
-                  We are your ultimate local gateway. We don't just advise we connect. Paraguay Industrial Hub ensures you are plugged into the right ecosystem, providing direct access to any relevant stakeholder in your industry, from government authorities to key industrial partners, ensuring your operation works from day one.
-                </p>
+              <div className="bg-slate-900 p-12 rounded-[2.5rem] text-white shadow-2xl relative overflow-hidden group">
+                <div className="absolute top-0 right-0 w-64 h-64 bg-sky-500/10 rounded-full -mr-32 -mt-32 blur-3xl group-hover:bg-sky-500/20 transition-colors duration-700" />
                 
-                <div className="pt-8 border-t border-slate-100">
-                  <div className="flex items-center gap-4 text-slate-900">
-                    <Globe2 className="w-10 h-10 text-sky-600" />
+                <h3 className="text-2xl font-display font-black uppercase tracking-tight mb-8 relative z-10">
+                  Why Choose <br/>Paraguay Industrial Hub?
+                </h3>
+                
+                <div className="space-y-8 relative z-10">
+                  <div className="flex gap-6">
+                    <div className="flex-shrink-0 w-12 h-12 bg-white/10 rounded-2xl flex items-center justify-center backdrop-blur-sm border border-white/10 group-hover:border-sky-500/50 transition-colors">
+                      <Users className="w-6 h-6 text-sky-400" />
+                    </div>
                     <div>
-                      <p className="font-display uppercase font-bold text-sm tracking-widest">Global Standards</p>
-                      <p className="text-xs uppercase tracking-widest text-slate-400">Local Realities</p>
+                      <h4 className="text-sm font-bold uppercase tracking-widest mb-2">Direct Execution</h4>
+                      <p className="text-sm text-slate-400 font-light leading-relaxed">
+                        No junior analysts. You work directly with the strategists who navigate ministries and secure industrial sites.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="flex gap-6">
+                    <div className="flex-shrink-0 w-12 h-12 bg-white/10 rounded-2xl flex items-center justify-center backdrop-blur-sm border border-white/10 group-hover:border-sky-500/50 transition-colors">
+                      <Globe2 className="w-6 h-6 text-sky-400" />
+                    </div>
+                    <div>
+                      <h4 className="text-sm font-bold uppercase tracking-widest mb-2">The Local Gateway</h4>
+                      <p className="text-sm text-slate-400 font-light leading-relaxed">
+                        Direct access to government authorities and key industrial partners. We ensure your operation works from day one.
+                      </p>
                     </div>
                   </div>
                 </div>
+
+                <div className="mt-12 pt-8 border-t border-white/10 flex items-center justify-between">
+                  <div>
+                    <p className="text-[10px] uppercase tracking-[0.3em] text-sky-400 font-black mb-1">Global Standards</p>
+                    <p className="text-[10px] uppercase tracking-[0.3em] text-slate-500 font-black">Local Realities</p>
+                  </div>
+                  <div className="w-12 h-1.5 bg-sky-500 rounded-full" />
+                </div>
+              </div>
+
+              {/* Approach Cards */}
+              <div className="grid gap-4">
+                {[
+                  { title: "End to End Commitment", detail: "Your eyes and ears on the ground until plant startup." },
+                  { title: "Result Oriented", detail: "We measure success by your ROI and competitiveness." }
+                ].map((item, i) => (
+                  <div key={i} className="p-8 bg-slate-50 rounded-3xl border border-slate-100 hover:border-sky-200 transition-all flex items-center justify-between group cursor-default">
+                    <div>
+                      <h4 className="text-xs font-black uppercase tracking-widest text-slate-900 mb-1">{item.title}</h4>
+                      <p className="text-xs text-slate-500 font-light">{item.detail}</p>
+                    </div>
+                    <ArrowRight className="w-5 h-5 text-slate-300 group-hover:text-sky-500 group-hover:translate-x-1 transition-all" />
+                  </div>
+                ))}
               </div>
             </motion.div>
           </div>
