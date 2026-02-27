@@ -249,7 +249,7 @@ export default function ParaguayInfo() {
             Scale your <br/>Industrial <span className="text-sky-600">Production</span>
           </h2>
           <Link href="/#assessment" className="inline-flex items-center gap-4 bg-slate-900 hover:bg-sky-600 text-white px-12 py-6 rounded-full uppercase tracking-[0.2em] font-black text-xs transition-all hover:scale-105 shadow-2xl shadow-slate-900/20 active:scale-95 cursor-pointer">
-            Get Feasibility Assessment <ArrowRight className="w-5 h-5" />
+            Get in Touch <ArrowRight className="w-5 h-5" />
           </Link>
         </div>
       </section>

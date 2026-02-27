@@ -252,7 +252,7 @@ export default function Home() {
               viewport={{ once: true }}
               transition={{ duration: 0.8 }}
             >
-              <h2 className="text-sky-600 font-display md:text-[clamp(3.5rem,10vw,7rem)] uppercase tracking-[0.15em] mb-8 font-black drop-shadow-md text-[55px]">
+              <h2 className="text-sky-600 font-display md:text-[clamp(2.5rem,6vw,4.5rem)] uppercase tracking-[0.15em] mb-8 font-black drop-shadow-md text-[40px] leading-tight">
                 Start Your <br className="hidden md:block" /> Journey
               </h2>
               <div className="w-24 h-1.5 bg-sky-500 mx-auto mb-10 opacity-80" />
@@ -308,7 +308,7 @@ export default function Home() {
               <h4 className="text-white font-display uppercase tracking-widest mb-6 text-sm font-bold">Contact</h4>
               <ul className="space-y-4 font-light">
                 <li>Asunción, Paraguay</li>
-                <li>World Trade Center, Tower 2</li>
+                <li>Paseo la Galeria, Tower 2, Level 25</li>
                 <li><a href="mailto:info@paraguayhub.com" className="text-sky-400 hover:underline">info@paraguayhub.com</a></li>
               </ul>
             </div>

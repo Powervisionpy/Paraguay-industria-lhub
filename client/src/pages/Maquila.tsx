@@ -201,7 +201,7 @@ export default function Maquila() {
                 Determine your technical eligibility and financial feasibility under the Maquila regime in minutes.
               </p>
               <Link href="/#assessment" className="inline-flex items-center gap-6 bg-white hover:bg-sky-500 text-slate-950 hover:text-white px-12 py-7 rounded-full uppercase tracking-[0.2em] font-black text-sm transition-all hover:scale-105 active:scale-95 shadow-2xl cursor-pointer">
-                Start Technical Assessment
+                Get in Touch
                 <ArrowRight className="w-6 h-6" />
               </Link>
             </motion.div>
