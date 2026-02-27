@@ -1,5 +1,5 @@
 import { Link, useLocation } from "wouter";
-import logo from "@assets/Paraguay_Industrial_Hub__2_-removebg-preview_1771421469726.png";
+import logo from "@assets/Paraguay_Industrial_Hub__2_-removebg-preview_1772213139729.png";
 import { Menu, X } from "lucide-react";
 import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";

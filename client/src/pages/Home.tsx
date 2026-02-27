@@ -361,9 +361,9 @@ export default function Home() {
             <div>
               <h4 className="text-white font-display uppercase tracking-widest mb-6 text-sm font-bold">Contact</h4>
               <ul className="space-y-4 font-light">
-                <li>Asunción, Paraguay</li>
-                <li>Paseo la Galeria, Tower 2, Level 25</li>
-                <li><a href="mailto:info@paraguayhub.com" className="text-sky-400 hover:underline">info@paraguayhub.com</a></li>
+                <li>San blas 2339 Asuncion Paraguay</li>
+                <li>contacto +595972114811</li>
+                <li><a href="mailto:info@netwall.com.py" className="text-sky-400 hover:underline">info@netwall.com.py</a></li>
               </ul>
             </div>
           </div>
