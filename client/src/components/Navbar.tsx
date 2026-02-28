@@ -29,7 +29,7 @@ export function Navbar() {
   return (
     <nav 
       className={`fixed top-0 w-full z-50 transition-all duration-300 px-6 py-4 ${
-        isScrolled || !isHome ? "bg-white/90 backdrop-blur-md shadow-sm border-b border-slate-200" : "bg-transparent"
+        isScrolled || !isHome ? "bg-slate-900/90 backdrop-blur-md shadow-sm border-b border-white/10" : "bg-transparent"
       }`}
     >
       <div className="max-w-7xl mx-auto flex justify-between items-center">
@@ -38,7 +38,7 @@ export function Navbar() {
             <img 
               src={logo} 
               alt="Paraguay Industrial Hub" 
-              className={`transition-all duration-300 ${isScrolled || !isHome ? "h-12" : "h-16"} w-auto object-contain`} 
+              className={`transition-all duration-300 ${isScrolled || !isHome ? "h-12 brightness-0 invert" : "h-16"} w-auto object-contain`} 
             />
           </div>
         </Link>
@@ -50,7 +50,7 @@ export function Navbar() {
               <div className={`text-xs uppercase tracking-[0.2em] font-medium transition-colors border-b-2 pb-1 cursor-pointer ${
                 location === link.href 
                   ? "border-sky-600 text-sky-600" 
-                  : `border-transparent hover:border-sky-500 ${isScrolled || !isHome ? "text-slate-600 hover:text-slate-900" : "text-white/80 hover:text-white"}`
+                  : `border-transparent hover:border-sky-500 ${isScrolled || !isHome ? "text-white/80 hover:text-white" : "text-white/80 hover:text-white"}`
               }`}>
                 {link.label}
               </div>
@@ -70,9 +70,9 @@ export function Navbar() {
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
         >
           {isMobileMenuOpen ? (
-            <X className={isScrolled || !isHome ? "text-slate-900" : "text-white"} />
+            <X className={isScrolled || !isHome ? "text-white" : "text-white"} />
           ) : (
-            <Menu className={isScrolled || !isHome ? "text-slate-900" : "text-white"} />
+            <Menu className={isScrolled || !isHome ? "text-white" : "text-white"} />
           )}
         </button>
       </div>
