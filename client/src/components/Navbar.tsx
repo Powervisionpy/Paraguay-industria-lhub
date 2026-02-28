@@ -38,7 +38,7 @@ export function Navbar() {
             <img 
               src={logo} 
               alt="Paraguay Industrial Hub" 
-              className={`transition-all duration-300 ${isScrolled || !isHome ? "h-12 brightness-0 invert" : "h-16"} w-auto object-contain`} 
+              className={`transition-all duration-300 ${isScrolled || !isHome ? "h-12" : "h-16"} w-auto object-contain`} 
             />
           </div>
         </Link>
