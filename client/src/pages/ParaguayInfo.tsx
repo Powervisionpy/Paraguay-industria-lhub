@@ -1,10 +1,10 @@
 import { motion, useScroll, useTransform } from "framer-motion";
 import { Globe2, TrendingUp, Map, Users, Lightbulb, ArrowLeft, ShieldCheck, Zap, BarChart3, Rocket, ArrowRight, Award } from "lucide-react";
-import logo from "@assets/Paraguay_Industrial_Hub__2_-removebg-preview_1771421469726.png";
+import logo from "@assets/Paraguay_Industrial_Hub__2_-removebg-preview_1772213139729.png";
 import { Link } from "wouter";
 import { Navbar } from "@/components/Navbar";
 import { useRef } from "react";
-import paraguayNature from "@/assets/paraguay-nature.jpg";
+import paraguayNature from "@assets/oZ78EzSOklYrWRTjLw54gW9kNRAKUFH6AoefZZFS_1772312336671.jpg";
 
 export default function ParaguayInfo() {
   const containerRef = useRef(null);
