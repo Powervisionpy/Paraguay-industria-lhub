@@ -250,7 +250,7 @@ export default function ParaguayInfo() {
                 <img 
                   src={logo} 
                   alt="Paraguay Industrial Hub" 
-                  className="h-16 w-auto object-contain" 
+                  className="h-24 w-auto object-contain" 
                 />
               </div>
               <p className="max-w-md leading-relaxed mb-6 font-light">
