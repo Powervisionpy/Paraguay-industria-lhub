@@ -241,18 +241,57 @@ export default function ParaguayInfo() {
         </div>
       </main>
 
-      {/* Modern Final CTA */}
-      <section className="bg-white py-32 text-center border-t border-slate-100">
-        <div className="max-w-4xl mx-auto px-4">
-          <span className="inline-block text-sky-600 font-display font-bold uppercase tracking-[0.3em] text-xs mb-6">Ready to expand?</span>
-          <h2 className="text-5xl md:text-7xl font-display font-black text-slate-900 mb-10 uppercase tracking-tighter leading-none">
-            Scale your <br/>Industrial <span className="text-sky-600">Production</span>
-          </h2>
-          <Link href="/#assessment" className="inline-flex items-center gap-4 bg-slate-900 hover:bg-sky-600 text-white px-12 py-6 rounded-full uppercase tracking-[0.2em] font-black text-xs transition-all hover:scale-105 shadow-2xl shadow-slate-900/20 active:scale-95 cursor-pointer">
-            Get in Touch <ArrowRight className="w-5 h-5" />
-          </Link>
+      {/* Footer */}
+      <footer className="bg-slate-950 text-slate-400 py-16 border-t border-slate-900">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid md:grid-cols-4 gap-12">
+            <div className="col-span-1 md:col-span-2">
+              <div className="flex items-center gap-4 mb-6">
+                <img 
+                  src={logo} 
+                  alt="Paraguay Industrial Hub" 
+                  className="h-16 w-auto object-contain" 
+                />
+              </div>
+              <p className="max-w-md leading-relaxed mb-6 font-light">
+                Your strategic partner for industrial relocation. We close the gap between global capital and Paraguay's competitive advantages.
+              </p>
+              <div className="text-sm font-light">
+                &copy; {new Date().getFullYear()} Paraguay Industrial Hub. All rights reserved.
+              </div>
+            </div>
+            
+            <div>
+              <h4 className="text-white font-display uppercase tracking-widest mb-6 text-sm font-bold">Knowledge</h4>
+              <ul className="space-y-4 font-light">
+                <li><a href="/#about" className="hover:text-sky-400 transition-colors">About Us</a></li>
+                <li><Link href="/paraguay-info" className="hover:text-sky-400 transition-colors cursor-pointer">Country Information</Link></li>
+                <li><a href="#" className="hover:text-sky-400 transition-colors">Success Stories</a></li>
+                <li><a href="#" className="hover:text-sky-400 transition-colors">Legal Framework</a></li>
+              </ul>
+            </div>
+            
+            <div>
+              <h4 className="text-white font-display uppercase tracking-widest mb-6 text-sm font-bold">Services</h4>
+              <ul className="space-y-4 font-light">
+                <li><Link href="/servicios" className="hover:text-sky-400 transition-colors cursor-pointer">Soft Landing</Link></li>
+                <li><Link href="/maquila" className="hover:text-sky-400 transition-colors cursor-pointer">Maquila Regime</Link></li>
+                <li><Link href="/servicios" className="hover:text-sky-400 transition-colors cursor-pointer">Legal & Banking Advisory</Link></li>
+                <li><Link href="/servicios" className="hover:text-sky-400 transition-colors cursor-pointer">Back Office Management</Link></li>
+              </ul>
+            </div>
+
+            <div>
+              <h4 className="text-white font-display uppercase tracking-widest mb-6 text-sm font-bold">Contact</h4>
+              <ul className="space-y-4 font-light">
+                <li>San blas 2339 Asuncion Paraguay</li>
+                <li>contacto +595972114811</li>
+                <li><a href="mailto:info@netwall.com.py" className="text-sky-400 hover:underline">info@netwall.com.py</a></li>
+              </ul>
+            </div>
+          </div>
         </div>
-      </section>
+      </footer>
     </div>
   );
 }

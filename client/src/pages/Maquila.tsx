@@ -3,6 +3,7 @@ import { Navbar } from "@/components/Navbar";
 import { Check, ShieldCheck, Zap, BarChart3, Rocket, ArrowRight, Globe2, Calculator, Percent, Factory } from "lucide-react";
 import { Link } from "wouter";
 import { useRef } from "react";
+import logo from "@assets/Paraguay_Industrial_Hub__2_-removebg-preview_1772213139729.png";
 
 export default function Maquila() {
   const containerRef = useRef(null);
@@ -183,30 +184,57 @@ export default function Maquila() {
           </div>
         </section>
 
-        {/* High-Impact CTA */}
-        <section className="py-40 bg-slate-900 relative overflow-hidden">
-          <div className="absolute inset-0 z-0 opacity-20 bg-[url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=2070&auto=format&fit=crop')] bg-cover bg-fixed grayscale" />
-          <div className="absolute inset-0 bg-sky-900/60 mix-blend-multiply z-10" />
-          
-          <div className="relative z-20 max-w-4xl mx-auto px-4 text-center">
-            <motion.div
-              initial={{ opacity: 0, scale: 0.95 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
-            >
-              <h2 className="text-4xl md:text-7xl font-display font-black text-white mb-8 uppercase tracking-tighter leading-none">
-                Is your industry <br/><span className="text-sky-400">ready to lead?</span>
-              </h2>
-              <p className="text-xl md:text-2xl text-sky-100 mb-16 font-light max-w-2xl mx-auto leading-relaxed">
-                Determine your technical eligibility and financial feasibility under the Maquila regime in minutes.
+      {/* Footer */}
+      <footer className="bg-slate-950 text-slate-400 py-16 border-t border-slate-900">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid md:grid-cols-4 gap-12">
+            <div className="col-span-1 md:col-span-2">
+              <div className="flex items-center gap-4 mb-6">
+                <img 
+                  src={logo} 
+                  alt="Paraguay Industrial Hub" 
+                  className="h-16 w-auto object-contain" 
+                />
+              </div>
+              <p className="max-w-md leading-relaxed mb-6 font-light">
+                Your strategic partner for industrial relocation. We close the gap between global capital and Paraguay's competitive advantages.
               </p>
-              <Link href="/#assessment" className="inline-flex items-center gap-6 bg-white hover:bg-sky-500 text-slate-950 hover:text-white px-12 py-7 rounded-full uppercase tracking-[0.2em] font-black text-sm transition-all hover:scale-105 active:scale-95 shadow-2xl cursor-pointer">
-                Get in Touch
-                <ArrowRight className="w-6 h-6" />
-              </Link>
-            </motion.div>
+              <div className="text-sm font-light">
+                &copy; {new Date().getFullYear()} Paraguay Industrial Hub. All rights reserved.
+              </div>
+            </div>
+            
+            <div>
+              <h4 className="text-white font-display uppercase tracking-widest mb-6 text-sm font-bold">Knowledge</h4>
+              <ul className="space-y-4 font-light">
+                <li><a href="/#about" className="hover:text-sky-400 transition-colors">About Us</a></li>
+                <li><Link href="/paraguay-info" className="hover:text-sky-400 transition-colors cursor-pointer">Country Information</Link></li>
+                <li><a href="#" className="hover:text-sky-400 transition-colors">Success Stories</a></li>
+                <li><a href="#" className="hover:text-sky-400 transition-colors">Legal Framework</a></li>
+              </ul>
+            </div>
+            
+            <div>
+              <h4 className="text-white font-display uppercase tracking-widest mb-6 text-sm font-bold">Services</h4>
+              <ul className="space-y-4 font-light">
+                <li><Link href="/servicios" className="hover:text-sky-400 transition-colors cursor-pointer">Soft Landing</Link></li>
+                <li><Link href="/maquila" className="hover:text-sky-400 transition-colors cursor-pointer">Maquila Regime</Link></li>
+                <li><Link href="/servicios" className="hover:text-sky-400 transition-colors cursor-pointer">Legal & Banking Advisory</Link></li>
+                <li><Link href="/servicios" className="hover:text-sky-400 transition-colors cursor-pointer">Back Office Management</Link></li>
+              </ul>
+            </div>
+
+            <div>
+              <h4 className="text-white font-display uppercase tracking-widest mb-6 text-sm font-bold">Contact</h4>
+              <ul className="space-y-4 font-light">
+                <li>San blas 2339 Asuncion Paraguay</li>
+                <li>contacto +595972114811</li>
+                <li><a href="mailto:info@netwall.com.py" className="text-sky-400 hover:underline">info@netwall.com.py</a></li>
+              </ul>
+            </div>
           </div>
-        </section>
+        </div>
+      </footer>
       </main>
     </div>
   );

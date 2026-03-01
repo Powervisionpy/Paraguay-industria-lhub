@@ -3,7 +3,7 @@ import { SmartQuiz } from "@/components/SmartQuiz";
 import { ArrowDown, Battery, TrendingUp, Users, Check, Globe2, Info, Zap, Target, ShieldCheck, ArrowRight } from "lucide-react";
 import { useRef } from "react";
 import { Link } from "wouter";
-import logo from "@assets/Paraguay_Industrial_Hub__2_-removebg-preview_1771421469726.png";
+import logo from "@assets/Paraguay_Industrial_Hub__2_-removebg-preview_1772213139729.png";
 import heroVideo from "@assets/Diseño_sin_título_(26)_1771080308908.mp4";
 
 import { Navbar } from "@/components/Navbar";
@@ -324,11 +324,12 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid md:grid-cols-4 gap-12">
             <div className="col-span-1 md:col-span-2">
-              <div className="flex items-center gap-2 mb-6">
-                <Globe2 className="w-8 h-8 text-sky-500" />
-                <span className="text-2xl font-display font-bold text-white uppercase tracking-wider">
-                  Paraguay Industrial Hub
-                </span>
+              <div className="flex items-center gap-4 mb-6">
+                <img 
+                  src={logo} 
+                  alt="Paraguay Industrial Hub" 
+                  className="h-16 w-auto object-contain" 
+                />
               </div>
               <p className="max-w-md leading-relaxed mb-6 font-light">
                 Your strategic partner for industrial relocation. We close the gap between global capital and Paraguay's competitive advantages.
@@ -341,7 +342,7 @@ export default function Home() {
             <div>
               <h4 className="text-white font-display uppercase tracking-widest mb-6 text-sm font-bold">Knowledge</h4>
               <ul className="space-y-4 font-light">
-                <li><a href="#about" className="hover:text-sky-400 transition-colors">About Us</a></li>
+                <li><a href="/#about" className="hover:text-sky-400 transition-colors">About Us</a></li>
                 <li><Link href="/paraguay-info" className="hover:text-sky-400 transition-colors cursor-pointer">Country Information</Link></li>
                 <li><a href="#" className="hover:text-sky-400 transition-colors">Success Stories</a></li>
                 <li><a href="#" className="hover:text-sky-400 transition-colors">Legal Framework</a></li>
